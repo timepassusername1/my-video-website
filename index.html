@@ -3,368 +3,133 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>FreeVideoHub</title>
-
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FreeVideoHub Consent Test</title>
 <style>
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
+*{box-sizing:border-box}
+body{
+  margin:0;background:#090b12;color:white;
+  font-family:Arial,sans-serif;padding:20px
 }
-
-body {
-    background: #080a10;
-    color: white;
-    font-family: Arial, sans-serif;
+.panel{
+  max-width:550px;margin:45px auto;background:#141927;
+  border:1px solid #30384b;border-radius:16px;padding:25px
 }
-
-/* LOCATION SCREEN */
-#locationScreen {
-    position: fixed;
-    inset: 0;
-    z-index: 9999;
-    background: #080a10;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 20px;
+h2{margin-top:0}
+p{color:#b8bfd0;line-height:1.6;font-size:14px}
+label{display:block;margin:18px 0;line-height:1.5}
+button{
+  width:100%;padding:14px;border:0;border-radius:8px;
+  background:#7865f5;color:white;font-weight:bold;
+  cursor:pointer;margin-top:10px
 }
-
-.permission-box {
-    width: 100%;
-    max-width: 430px;
-    text-align: center;
-    background: #111522;
-    border: 1px solid #292e40;
-    border-radius: 18px;
-    padding: 35px 25px;
+#result{
+  display:none;margin-top:22px;padding:15px;
+  background:#090e19;border-radius:9px;
+  overflow-wrap:anywhere;font-size:13px;line-height:1.8
 }
-
-.location-icon {
-    font-size: 48px;
-    margin-bottom: 20px;
-}
-
-.permission-box h2 {
-    font-size: 25px;
-    margin-bottom: 15px;
-}
-
-.permission-box p {
-    color: #a4a9b8;
-    font-size: 14px;
-    line-height: 1.7;
-    margin-bottom: 22px;
-}
-
-.accept-btn {
-    width: 100%;
-    padding: 15px;
-    background: #7865f5;
-    color: white;
-    border: none;
-    border-radius: 9px;
-    font-size: 15px;
-    font-weight: bold;
-    cursor: pointer;
-}
-
-.accept-btn:hover {
-    background: #8d7cff;
-}
-
-#locationStatus {
-    margin-top: 16px;
-    font-size: 13px;
-    color: #ffb5b5;
-    line-height: 1.6;
-}
-
-/* WEBSITE */
-#website {
-    display: none;
-}
-
-.header {
-    padding: 23px 5%;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    background: #0b0e17;
-    border-bottom: 1px solid #202330;
-}
-
-.logo {
-    font-size: 24px;
-    font-weight: 800;
-}
-
-.logo span {
-    color: #8b78ff;
-}
-
-.header-text {
-    color: #9296a7;
-    font-size: 13px;
-}
-
-.main {
-    width: 90%;
-    max-width: 1500px;
-    margin: 35px auto;
-}
-
-.section-title {
-    font-size: 25px;
-    margin-bottom: 22px;
-}
-
-/* LOCATION DETAILS */
-.location-details {
-    background: #111522;
-    border: 1px solid #292e40;
-    border-radius: 10px;
-    padding: 16px;
-    margin-bottom: 28px;
-    font-size: 13px;
-    color: #b7bdcd;
-    line-height: 1.8;
-    overflow-wrap: anywhere;
-}
-
-.location-details strong {
-    color: white;
-}
-
-.location-details a {
-    color: #a99cff;
-}
-
-/* VIDEO GRID */
-.video-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-    gap: 22px;
-}
-
-.video-container {
-    width: 100%;
-    aspect-ratio: 16 / 9;
-    overflow: hidden;
-    border-radius: 12px;
-    background: #111522;
-    border: 1px solid #252a3b;
-    transition: transform .25s ease, border-color .25s ease;
-}
-
-.video-container:hover {
-    transform: translateY(-4px);
-    border-color: #8170ff;
-}
-
-.video-container iframe {
-    width: 100%;
-    height: 100%;
-    display: block;
-    border: none;
-}
-
-.footer {
-    text-align: center;
-    padding: 30px 15px;
-    margin-top: 50px;
-    color: #686e80;
-    font-size: 12px;
-    border-top: 1px solid #202330;
-}
-
-@media(max-width:600px) {
-    .header {
-        padding: 18px 4%;
-    }
-
-    .logo {
-        font-size: 19px;
-    }
-
-    .header-text {
-        font-size: 11px;
-    }
-
-    .main {
-        width: 92%;
-    }
-
-    .video-grid {
-        grid-template-columns: 1fr;
-    }
-}
+a{color:#b4a8ff}
 </style>
 </head>
-
 <body>
 
-<!-- LOCATION CONSENT -->
-<div id="locationScreen">
-    <div class="permission-box">
-        <div class="location-icon">📍</div>
+<div class="panel">
+  <h2>FreeVideoHub</h2>
+  <h3>Privacy & Consent</h3>
 
-        <h2>Location Permission</h2>
+  <p>
+    We explain what information this test collects.
+    You can choose whether to share optional information.
+    Your choices will not be used for unrelated purposes.
+  </p>
 
-        <p>
-            To access this website, please allow GPS location access.
-            Your latitude and longitude will be displayed on this website.
-            Your location will not be sent to or stored on our server.
-        </p>
+  <label>
+    <input type="checkbox" id="analytics">
+    I agree to basic device and browser information
+    being used for website analytics.
+  </label>
 
-        <button class="accept-btn" onclick="requestLocation()">
-            Accept & Continue
-        </button>
+  <label>
+    <input type="checkbox" id="gps">
+    I separately agree to share my GPS location.
+    My browser will ask for location permission.
+  </label>
 
-        <div id="locationStatus">
-            Location permission is required to continue.
-        </div>
-    </div>
-</div>
+  <button onclick="startTest()">Save Choices & Continue</button>
 
-<!-- MAIN WEBSITE -->
-<div id="website">
-
-    <header class="header">
-        <div class="logo">FREE<span>VIDEO</span> HUB</div>
-        <div class="header-text">Premium Video Collection</div>
-    </header>
-
-    <main class="main">
-
-        <!-- VISITOR LOCATION -->
-        <div class="location-details">
-            <strong>Your GPS Location</strong><br>
-
-            Latitude: <span id="latitude"></span><br>
-            Longitude: <span id="longitude"></span><br>
-            Accuracy: <span id="accuracy"></span> meters<br>
-
-            <a id="mapLink" href="#" target="_blank" rel="noopener">
-                View on Google Maps
-            </a>
-        </div>
-
-        <h2 class="section-title">Latest Videos</h2>
-
-        <div class="video-grid">
-
-            <!-- Video 1 -->
-            <div class="video-container">
-                <iframe
-                    src="https://hdplay4u.tv/tt40855841"
-                    allowfullscreen
-                    allow="autoplay; encrypted-media; fullscreen; picture-in-picture; clipboard-write"
-                    referrerpolicy="origin-when-cross-origin"
-                    loading="lazy">
-                </iframe>
-            </div>
-
-            <!-- Video 2 -->
-            <div class="video-container">
-                <iframe
-                    src="https://hdplay4u.tv/tt28773062"
-                    allowfullscreen
-                    allow="autoplay; encrypted-media; fullscreen; picture-in-picture; clipboard-write"
-                    referrerpolicy="origin-when-cross-origin"
-                    loading="lazy">
-                </iframe>
-            </div>
-
-            <!-- Video 3 -->
-            <div class="video-container">
-                <iframe
-                    src="https://hdplay4u.tv/tt40415766"
-                    allowfullscreen
-                    allow="autoplay; encrypted-media; fullscreen; picture-in-picture; clipboard-write"
-                    referrerpolicy="origin-when-cross-origin"
-                    loading="lazy">
-                </iframe>
-            </div>
-
-            <!-- ADD NEW VIDEOS HERE -->
-
-        </div>
-
-    </main>
-
-    <footer class="footer">
-        © 2026 FreeVideoHub
-    </footer>
-
+  <div id="result"></div>
 </div>
 
 <script>
-function requestLocation() {
+async function startTest() {
+  const analytics = document.getElementById("analytics").checked;
+  const gps = document.getElementById("gps").checked;
+  const result = document.getElementById("result");
 
-    const status = document.getElementById("locationStatus");
-    const button = document.querySelector(".accept-btn");
+  result.style.display = "block";
+  result.innerHTML = "<b>Your choices:</b><br>" +
+    "Analytics: " + (analytics ? "Allowed" : "Not allowed") +
+    "<br>GPS: " + (gps ? "Requested" : "Not allowed");
+
+  if (analytics) {
+    const ua = navigator.userAgent;
+    let browser = "Other";
+    if (/Edg\//.test(ua)) browser = "Microsoft Edge";
+    else if (/Firefox\//.test(ua)) browser = "Firefox";
+    else if (/Chrome\//.test(ua)) browser = "Chrome";
+    else if (/Safari\//.test(ua)) browser = "Safari";
+
+    let os = "Other";
+    if (/Android/i.test(ua)) os = "Android";
+    else if (/iPhone|iPad|iPod/i.test(ua)) os = "iOS";
+    else if (/Windows/i.test(ua)) os = "Windows";
+    else if (/Mac OS/i.test(ua)) os = "macOS";
+    else if (/Linux/i.test(ua)) os = "Linux";
+
+    const device = /Mobi|Android/i.test(ua) ? "Mobile" : "Desktop / Tablet";
+
+    result.innerHTML +=
+      "<br><br><b>Device information</b>" +
+      "<br>Device: " + device +
+      "<br>Operating System: " + os +
+      "<br>Browser: " + browser +
+      "<br>Screen: " + screen.width + " × " + screen.height +
+      "<br>Language: " + navigator.language +
+      "<br>Time Zone: " +
+      Intl.DateTimeFormat().resolvedOptions().timeZone;
+  }
+
+  if (gps) {
+    result.innerHTML += "<br><br>Requesting GPS permission...";
 
     if (!navigator.geolocation) {
-        status.textContent = "GPS location is not supported by this browser.";
-        return;
+      result.innerHTML += "<br>GPS is not supported.";
+      return;
     }
 
-    button.disabled = true;
-    button.textContent = "Requesting Location...";
-    status.textContent = "Please allow location access in your browser.";
-
     navigator.geolocation.getCurrentPosition(
+      function(position) {
+        const lat = position.coords.latitude;
+        const lon = position.coords.longitude;
 
-        function(position) {
-
-            const lat = position.coords.latitude;
-            const lon = position.coords.longitude;
-            const accuracy = position.coords.accuracy;
-
-            document.getElementById("latitude").textContent =
-                lat.toFixed(7);
-
-            document.getElementById("longitude").textContent =
-                lon.toFixed(7);
-
-            document.getElementById("accuracy").textContent =
-                Math.round(accuracy);
-
-            document.getElementById("mapLink").href =
-                "https://www.google.com/maps?q=" + lat + "," + lon;
-
-            document.getElementById("locationScreen").style.display = "none";
-            document.getElementById("website").style.display = "block";
-        },
-
-        function(error) {
-
-            button.disabled = false;
-            button.textContent = "Retry Location Access";
-
-            if (error.code === 1) {
-                status.textContent =
-                    "Location permission denied. Please enable location access in your browser settings to continue.";
-            } else if (error.code === 2) {
-                status.textContent =
-                    "Your location is currently unavailable. Please enable GPS and try again.";
-            } else if (error.code === 3) {
-                status.textContent =
-                    "Location request timed out. Please try again.";
-            } else {
-                status.textContent =
-                    "Unable to get location. Please try again.";
-            }
-        },
-
-        {
-            enableHighAccuracy: true,
-            timeout: 20000,
-            maximumAge: 0
-        }
+        result.innerHTML +=
+          "<br><b>GPS Location</b>" +
+          "<br>Latitude: " + lat +
+          "<br>Longitude: " + lon +
+          "<br>Accuracy: " + position.coords.accuracy + " metres" +
+          '<br><a target="_blank" rel="noopener" href="https://www.google.com/maps?q=' +
+          lat + ',' + lon + '">View on Google Maps</a>';
+      },
+      function(error) {
+        result.innerHTML += "<br>GPS permission denied or unavailable.";
+      },
+      {
+        enableHighAccuracy:true,
+        timeout:20000,
+        maximumAge:0
+      }
     );
+  }
 }
 </script>
 
