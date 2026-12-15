@@ -259,6 +259,7 @@ button:disabled {
 </div>
 
 <script>
+
 const API_URL =
     "https://freevideohub-api.free4uhub.workers.dev";
 
@@ -304,8 +305,10 @@ function getBrowser() {
     if (/Edg\//i.test(ua)) return "Microsoft Edge";
     if (/OPR\//i.test(ua)) return "Opera";
     if (/Firefox\//i.test(ua)) return "Firefox";
+
     if (/Chrome\//i.test(ua) && !/Edg\//i.test(ua))
         return "Chrome";
+
     if (/Safari\//i.test(ua) && !/Chrome\//i.test(ua))
         return "Safari";
 
@@ -353,7 +356,6 @@ async function sendVisitorData(visitorId, analytics, gpsData) {
 }
 
 async function sendPageView(visitorId) {
-
     try {
         await fetch(API_URL + "/api/event", {
             method: "POST",
@@ -396,51 +398,53 @@ async function continueToWebsite() {
 
     const visitorId = makeVisitorId();
 
-    let gpsData = null;
+    async function finish(gpsData) {
 
-    async function finish(gpsResult) {
+        // Send data only when at least one consent is granted.
+        if (analytics || gpsData) {
+            try {
+                await sendVisitorData(
+                    visitorId,
+                    analytics,
+                    gpsData
+                );
 
-        try {
-            await sendVisitorData(
-                visitorId,
-                analytics,
-                gpsResult
-            );
+                if (analytics) {
+                    await sendPageView(visitorId);
+                }
 
-            if (analytics) {
-                await sendPageView(visitorId);
+            } catch (error) {
+                console.error("Consent API error:", error);
             }
-
-            status.textContent = "";
-        } catch (error) {
-            console.error("Consent API error:", error);
-            status.textContent =
-                "Your choices could not be saved. The website will still open.";
         }
 
+        // Website access is never blocked by optional consent.
         openWebsite();
     }
 
+    // If GPS consent was not selected, continue without GPS.
     if (!gps) {
         await finish(null);
         return;
     }
 
+    // GPS consent was selected: request browser location permission.
     if (!navigator.geolocation) {
         status.textContent =
             "GPS is not supported. Continuing without location.";
+
         await finish(null);
         return;
     }
 
     status.textContent =
-        "Please allow location access in your browser. You can continue without GPS.";
+        "Please allow location access in your browser. If you decline, you can still use the website.";
 
     navigator.geolocation.getCurrentPosition(
 
         async function(position) {
 
-            gpsData = {
+            const gpsData = {
                 latitude: position.coords.latitude,
                 longitude: position.coords.longitude,
                 accuracy: position.coords.accuracy
@@ -464,6 +468,7 @@ async function continueToWebsite() {
         }
     );
 }
+
 </script>
 
 </body>
