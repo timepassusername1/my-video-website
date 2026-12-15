@@ -57,7 +57,9 @@ body {
     font-size: 14px;
 }
 
-.panel input { margin-right: 7px; }
+.panel input {
+    margin-right: 7px;
+}
 
 button {
     width: 100%;
@@ -173,30 +175,42 @@ button:disabled {
         <h3>Privacy & Consent</h3>
 
         <p>
-            Please review your choices. Analytics and GPS are
-            optional and have separate purposes. You can use
-            the website without sharing either. Your choices
-            are not displayed publicly.
+            Please review the following information before continuing.
+            FreeVideoHub provides video content through embedded
+            third-party video services. Your choices about optional
+            analytics and GPS sharing are separate and voluntary.
+            Information will only be collected for these purposes
+            when you provide the relevant consent.
         </p>
 
+        <!-- MANDATORY TERMS CONSENT -->
+        <label>
+            <input type="checkbox" id="terms">
+            I have read and agree to the Terms of Use and acknowledge
+            the Privacy Notice of FreeVideoHub.
+        </label>
+
+        <!-- OPTIONAL ANALYTICS CONSENT -->
         <label>
             <input type="checkbox" id="analytics">
             I agree to share basic device and browser information
-            for FreeVideoHub website analytics.
+            for FreeVideoHub website analytics. (Optional)
         </label>
 
+        <!-- OPTIONAL GPS CONSENT -->
         <label>
             <input type="checkbox" id="gps">
             I separately agree to share my GPS coordinates
             for website analytics. My browser will also ask
-            for location permission.
+            for location permission. (Optional)
         </label>
 
         <button id="continueBtn" onclick="continueToWebsite()">
-            Save Choices & Continue
+            Accept Terms & Continue
         </button>
 
         <div id="status" role="status" aria-live="polite"></div>
+
     </div>
 </div>
 
@@ -380,6 +394,9 @@ function openWebsite() {
 
 async function continueToWebsite() {
 
+    const terms =
+        document.getElementById("terms").checked;
+
     const analytics =
         document.getElementById("analytics").checked;
 
@@ -392,6 +409,13 @@ async function continueToWebsite() {
     const button =
         document.getElementById("continueBtn");
 
+    // TERMS ACCEPTANCE IS REQUIRED
+    if (!terms) {
+        status.textContent =
+            "Please accept the Terms of Use and Privacy Notice before continuing.";
+        return;
+    }
+
     button.disabled = true;
     button.textContent = "Please wait...";
     status.textContent = "";
@@ -400,7 +424,7 @@ async function continueToWebsite() {
 
     async function finish(gpsData) {
 
-        // Send data only when at least one consent is granted.
+        // Send data only if the visitor has granted optional consent.
         if (analytics || gpsData) {
             try {
                 await sendVisitorData(
@@ -418,17 +442,17 @@ async function continueToWebsite() {
             }
         }
 
-        // Website access is never blocked by optional consent.
+        // Open website after terms acceptance.
         openWebsite();
     }
 
-    // If GPS consent was not selected, continue without GPS.
+    // GPS was not selected.
     if (!gps) {
         await finish(null);
         return;
     }
 
-    // GPS consent was selected: request browser location permission.
+    // Check browser GPS support.
     if (!navigator.geolocation) {
         status.textContent =
             "GPS is not supported. Continuing without location.";
