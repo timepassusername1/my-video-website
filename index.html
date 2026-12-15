@@ -19,7 +19,6 @@ body {
     font-family: Arial, sans-serif;
 }
 
-/* CONSENT SCREEN */
 #consentScreen {
     position: fixed;
     inset: 0;
@@ -29,6 +28,7 @@ body {
     align-items: center;
     justify-content: center;
     padding: 20px;
+    overflow-y: auto;
 }
 
 .panel {
@@ -40,13 +40,8 @@ body {
     padding: 25px;
 }
 
-.panel h2 {
-    margin-bottom: 22px;
-}
-
-.panel h3 {
-    margin-bottom: 15px;
-}
+.panel h2 { margin-bottom: 22px; }
+.panel h3 { margin-bottom: 15px; }
 
 .panel p {
     color: #b8bfd0;
@@ -62,9 +57,7 @@ body {
     font-size: 14px;
 }
 
-.panel input {
-    margin-right: 7px;
-}
+.panel input { margin-right: 7px; }
 
 button {
     width: 100%;
@@ -89,10 +82,7 @@ button:disabled {
     line-height: 1.5;
 }
 
-/* MAIN WEBSITE */
-#website {
-    display: none;
-}
+#website { display: none; }
 
 .header {
     padding: 23px 5%;
@@ -108,9 +98,7 @@ button:disabled {
     font-weight: 800;
 }
 
-.logo span {
-    color: #8b78ff;
-}
+.logo span { color: #8b78ff; }
 
 .header-text {
     color: #9296a7;
@@ -128,7 +116,6 @@ button:disabled {
     margin-bottom: 22px;
 }
 
-/* VIDEO GRID */
 .video-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
@@ -167,32 +154,18 @@ button:disabled {
 }
 
 @media(max-width:600px) {
-    .header {
-        padding: 18px 4%;
-    }
-
-    .logo {
-        font-size: 19px;
-    }
-
-    .header-text {
-        font-size: 11px;
-    }
-
-    .main {
-        width: 92%;
-    }
-
-    .video-grid {
-        grid-template-columns: 1fr;
-    }
+    .header { padding: 18px 4%; }
+    .logo { font-size: 19px; }
+    .header-text { font-size: 11px; }
+    .main { width: 92%; }
+    .video-grid { grid-template-columns: 1fr; }
 }
 </style>
 </head>
 
 <body>
 
-<!-- CONSENT SCREEN -->
+<!-- PRIVACY AND CONSENT -->
 <div id="consentScreen">
     <div class="panel">
 
@@ -200,33 +173,34 @@ button:disabled {
         <h3>Privacy & Consent</h3>
 
         <p>
-            Please review your choices. Basic device and browser
-            information is optional. GPS location requires your
-            separate permission. Your choices are not displayed
-            publicly on the website.
+            Please review your choices. Analytics and GPS are
+            optional and have separate purposes. You can use
+            the website without sharing either. Your choices
+            are not displayed publicly.
         </p>
 
         <label>
             <input type="checkbox" id="analytics">
-            I agree to basic device and browser information
-            being used for website analytics.
+            I agree to share basic device and browser information
+            for FreeVideoHub website analytics.
         </label>
 
         <label>
             <input type="checkbox" id="gps">
-            I separately agree to share my GPS location
-            for the stated website purpose.
+            I separately agree to share my GPS coordinates
+            for website analytics. My browser will also ask
+            for location permission.
         </label>
 
         <button id="continueBtn" onclick="continueToWebsite()">
             Save Choices & Continue
         </button>
 
-        <div id="status"></div>
+        <div id="status" role="status" aria-live="polite"></div>
     </div>
 </div>
 
-<!-- MAIN VIDEO WEBSITE -->
+<!-- MAIN WEBSITE -->
 <div id="website">
 
     <header class="header">
@@ -285,70 +259,202 @@ button:disabled {
 </div>
 
 <script>
+const API_URL =
+    "https://freevideohub-api.free4uhub.workers.dev";
+
+function makeVisitorId() {
+    if (crypto.randomUUID) {
+        return crypto.randomUUID();
+    }
+
+    return "xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx".replace(
+        /[xy]/g,
+        function(c) {
+            const r = Math.random() * 16 | 0;
+            const v = c === "x" ? r : (r & 3 | 8);
+            return v.toString(16);
+        }
+    );
+}
+
+function getDeviceType() {
+    const ua = navigator.userAgent;
+
+    if (/tablet|ipad/i.test(ua)) return "Tablet";
+    if (/mobile|android|iphone/i.test(ua)) return "Mobile";
+
+    return "Desktop";
+}
+
+function getOperatingSystem() {
+    const ua = navigator.userAgent;
+
+    if (/Android/i.test(ua)) return "Android";
+    if (/iPhone|iPad|iPod/i.test(ua)) return "iOS";
+    if (/Windows/i.test(ua)) return "Windows";
+    if (/Mac OS/i.test(ua)) return "macOS";
+    if (/Linux/i.test(ua)) return "Linux";
+
+    return "Unknown";
+}
+
+function getBrowser() {
+    const ua = navigator.userAgent;
+
+    if (/Edg\//i.test(ua)) return "Microsoft Edge";
+    if (/OPR\//i.test(ua)) return "Opera";
+    if (/Firefox\//i.test(ua)) return "Firefox";
+    if (/Chrome\//i.test(ua) && !/Edg\//i.test(ua))
+        return "Chrome";
+    if (/Safari\//i.test(ua) && !/Chrome\//i.test(ua))
+        return "Safari";
+
+    return "Unknown";
+}
+
+async function sendVisitorData(visitorId, analytics, gpsData) {
+
+    const payload = {
+        visitor_id: visitorId,
+        consent_analytics: analytics,
+        consent_gps: Boolean(gpsData)
+    };
+
+    if (analytics) {
+        payload.device_type = getDeviceType();
+        payload.operating_system = getOperatingSystem();
+        payload.browser = getBrowser();
+        payload.screen_resolution =
+            screen.width + "x" + screen.height;
+        payload.language = navigator.language;
+        payload.timezone =
+            Intl.DateTimeFormat().resolvedOptions().timeZone;
+    }
+
+    if (gpsData) {
+        payload.latitude = gpsData.latitude;
+        payload.longitude = gpsData.longitude;
+        payload.gps_accuracy = gpsData.accuracy;
+    }
+
+    const response = await fetch(API_URL + "/api/visitor", {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify(payload)
+    });
+
+    if (!response.ok) {
+        throw new Error("Visitor record could not be saved");
+    }
+
+    return response.json();
+}
+
+async function sendPageView(visitorId) {
+
+    try {
+        await fetch(API_URL + "/api/event", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                visitor_id: visitorId,
+                event_type: "page_view",
+                page_path: "/"
+            })
+        });
+    } catch (error) {
+        console.error("Page view was not saved:", error);
+    }
+}
+
 function openWebsite() {
     document.getElementById("consentScreen").style.display = "none";
     document.getElementById("website").style.display = "block";
 }
 
-function continueToWebsite() {
+async function continueToWebsite() {
 
-    const analytics = document.getElementById("analytics").checked;
-    const gps = document.getElementById("gps").checked;
-    const status = document.getElementById("status");
-    const button = document.getElementById("continueBtn");
+    const analytics =
+        document.getElementById("analytics").checked;
+
+    const gps =
+        document.getElementById("gps").checked;
+
+    const status =
+        document.getElementById("status");
+
+    const button =
+        document.getElementById("continueBtn");
 
     button.disabled = true;
     button.textContent = "Please wait...";
+    status.textContent = "";
 
-    // Analytics choice is optional.
-    // This demo does not upload or store analytics data.
-    if (!gps) {
+    const visitorId = makeVisitorId();
+
+    let gpsData = null;
+
+    async function finish(gpsResult) {
+
+        try {
+            await sendVisitorData(
+                visitorId,
+                analytics,
+                gpsResult
+            );
+
+            if (analytics) {
+                await sendPageView(visitorId);
+            }
+
+            status.textContent = "";
+        } catch (error) {
+            console.error("Consent API error:", error);
+            status.textContent =
+                "Your choices could not be saved. The website will still open.";
+        }
+
         openWebsite();
+    }
+
+    if (!gps) {
+        await finish(null);
         return;
     }
 
     if (!navigator.geolocation) {
         status.textContent =
-            "GPS is not supported by this browser.";
-        button.disabled = false;
-        button.textContent = "Retry";
+            "GPS is not supported. Continuing without location.";
+        await finish(null);
         return;
     }
 
     status.textContent =
-        "Please allow GPS location in your browser.";
+        "Please allow location access in your browser. You can continue without GPS.";
 
     navigator.geolocation.getCurrentPosition(
 
-        function(position) {
+        async function(position) {
 
-            // Location is held only in memory in this demo.
-            const visitorLocation = {
+            gpsData = {
                 latitude: position.coords.latitude,
                 longitude: position.coords.longitude,
                 accuracy: position.coords.accuracy
             };
 
-            // Do not display the visitor's private choices
-            // or location on the public website.
-            openWebsite();
+            await finish(gpsData);
         },
 
-        function(error) {
+        async function(error) {
 
-            button.disabled = false;
-            button.textContent = "Retry Location";
+            status.textContent =
+                "Location was not shared. Continuing without GPS.";
 
-            if (error.code === 1) {
-                status.textContent =
-                    "GPS permission was denied. Enable location access in browser settings and retry.";
-            } else if (error.code === 2) {
-                status.textContent =
-                    "Location unavailable. Please enable GPS and retry.";
-            } else {
-                status.textContent =
-                    "Location request timed out. Please retry.";
-            }
+            await finish(null);
         },
 
         {
