@@ -2,76 +2,345 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Video Collection</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+<title>VideoHub | Premium Collection</title>
 
-        body {
-            background: #000;
-            min-height: 100vh;
-            padding: 20px;
-        }
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
-        .video-container {
-            position: relative;
-            width: 100%;
-            max-width: 1200px;
-            aspect-ratio: 16 / 9;
-            overflow: hidden;
-            background: #000;
-            margin: 0 auto 25px;
-        }
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
 
-        .video-container iframe {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            border: 0;
-        }
-    </style>
+:root {
+    --bg: #080a12;
+    --card: #111522;
+    --accent: #8667ff;
+    --text: #ffffff;
+    --muted: #9299ad;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+}
+
+/* Background */
+body::before {
+    content: "";
+    position: fixed;
+    width: 500px;
+    height: 500px;
+    background: #5635cc;
+    filter: blur(180px);
+    opacity: .16;
+    top: -200px;
+    left: -150px;
+    pointer-events: none;
+}
+
+/* Header */
+header {
+    width: 100%;
+    padding: 22px 6%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid rgba(255,255,255,.07);
+    background: rgba(8,10,18,.8);
+    backdrop-filter: blur(15px);
+    position: relative;
+    z-index: 2;
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: 800;
+    letter-spacing: -1px;
+}
+
+.logo span {
+    color: var(--accent);
+}
+
+.header-label {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+/* Hero */
+.hero {
+    text-align: center;
+    padding: 65px 20px 45px;
+    position: relative;
+}
+
+.tag {
+    display: inline-block;
+    padding: 8px 15px;
+    background: rgba(134,103,255,.13);
+    color: #b9a8ff;
+    border: 1px solid rgba(134,103,255,.25);
+    border-radius: 30px;
+    font-size: 12px;
+    font-weight: 600;
+    margin-bottom: 20px;
+}
+
+.hero h1 {
+    font-size: clamp(32px, 5vw, 54px);
+    font-weight: 800;
+    letter-spacing: -2px;
+    margin-bottom: 15px;
+}
+
+.hero h1 span {
+    background: linear-gradient(90deg,#a58bff,#5ac8fa);
+    -webkit-background-clip: text;
+    color: transparent;
+}
+
+.hero p {
+    color: var(--muted);
+    font-size: 15px;
+    line-height: 1.7;
+}
+
+/* Collection */
+.collection {
+    max-width: 1250px;
+    margin: auto;
+    padding: 10px 25px 80px;
+}
+
+.section-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 25px;
+}
+
+.section-heading h2 {
+    font-size: 21px;
+    font-weight: 700;
+}
+
+.count {
+    font-size: 12px;
+    color: #b9a8ff;
+    background: rgba(134,103,255,.12);
+    padding: 7px 13px;
+    border-radius: 20px;
+}
+
+/* Video Grid */
+.video-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 28px;
+}
+
+.video-card {
+    background: var(--card);
+    border: 1px solid rgba(255,255,255,.08);
+    border-radius: 16px;
+    overflow: hidden;
+    transition: .3s ease;
+}
+
+.video-card:hover {
+    transform: translateY(-5px);
+    border-color: rgba(134,103,255,.5);
+    box-shadow: 0 15px 45px rgba(0,0,0,.35);
+}
+
+/* Player */
+.video-container {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    position: relative;
+    background: #000;
+    overflow: hidden;
+}
+
+.video-container iframe {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+}
+
+/* Card Info */
+.video-info {
+    padding: 19px 20px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.video-number {
+    width: 42px;
+    height: 42px;
+    min-width: 42px;
+    display: grid;
+    place-items: center;
+    background: rgba(134,103,255,.15);
+    color: #b9a8ff;
+    border-radius: 11px;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.video-info h3 {
+    font-size: 15px;
+    font-weight: 600;
+    margin-bottom: 6px;
+}
+
+.video-info p {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+/* Footer */
+footer {
+    text-align: center;
+    padding: 25px 15px;
+    color: #72798c;
+    font-size: 12px;
+    border-top: 1px solid rgba(255,255,255,.07);
+}
+
+/* Responsive */
+@media(max-width: 700px) {
+    header {
+        padding: 18px 20px;
+    }
+
+    .hero {
+        padding: 50px 18px 35px;
+    }
+
+    .video-grid {
+        grid-template-columns: 1fr;
+        gap: 22px;
+    }
+
+    .collection {
+        padding: 10px 15px 50px;
+    }
+
+    .hero h1 {
+        letter-spacing: -1px;
+    }
+}
+</style>
 </head>
 
 <body>
 
-    <!-- Video 1 -->
-    <div class="video-container">
-        <iframe
-            src="https://hdplay4u.tv/tt40855841"
-            allowfullscreen
-            allow="autoplay; encrypted-media; fullscreen; picture-in-picture; clipboard-write"
-            referrerpolicy="origin-when-cross-origin"
-            loading="lazy">
-        </iframe>
+<header>
+    <div class="logo">Video<span>Hub.</span></div>
+    <div class="header-label">PREMIUM COLLECTION</div>
+</header>
+
+<section class="hero">
+    <div class="tag">✦ YOUR PERSONAL VIDEO LIBRARY</div>
+
+    <h1>Explore Your <span>Collection</span></h1>
+
+    <p>
+        Your favourite videos, all in one place.<br>
+        Enjoy your personal viewing experience.
+    </p>
+</section>
+
+<main class="collection">
+
+    <div class="section-heading">
+        <h2>All Videos</h2>
+        <span class="count">03 VIDEOS</span>
     </div>
 
-    <!-- Video 2 -->
-    <div class="video-container">
-        <iframe
-            src="https://hdplay4u.tv/tt28773062"
-            allowfullscreen
-            allow="autoplay; encrypted-media; fullscreen; picture-in-picture; clipboard-write"
-            referrerpolicy="origin-when-cross-origin"
-            loading="lazy">
-        </iframe>
+    <div class="video-grid">
+
+        <!-- Video 1 -->
+        <div class="video-card">
+            <div class="video-container">
+                <iframe
+                    src="https://hdplay4u.tv/tt40855841"
+                    allowfullscreen
+                    allow="autoplay; encrypted-media; fullscreen; picture-in-picture"
+                    referrerpolicy="origin-when-cross-origin"
+                    loading="lazy">
+                </iframe>
+            </div>
+
+            <div class="video-info">
+                <div class="video-number">01</div>
+                <div>
+                    <h3>Featured Video 01</h3>
+                    <p>Premium Video Collection</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Video 2 -->
+        <div class="video-card">
+            <div class="video-container">
+                <iframe
+                    src="https://hdplay4u.tv/tt28773062"
+                    allowfullscreen
+                    allow="autoplay; encrypted-media; fullscreen; picture-in-picture"
+                    referrerpolicy="origin-when-cross-origin"
+                    loading="lazy">
+                </iframe>
+            </div>
+
+            <div class="video-info">
+                <div class="video-number">02</div>
+                <div>
+                    <h3>Featured Video 02</h3>
+                    <p>Premium Video Collection</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Video 3 -->
+        <div class="video-card">
+            <div class="video-container">
+                <iframe
+                    src="https://hdplay4u.tv/tt40415766"
+                    allowfullscreen
+                    allow="autoplay; encrypted-media; fullscreen; picture-in-picture"
+                    referrerpolicy="origin-when-cross-origin"
+                    loading="lazy">
+                </iframe>
+            </div>
+
+            <div class="video-info">
+                <div class="video-number">03</div>
+                <div>
+                    <h3>Featured Video 03</h3>
+                    <p>Premium Video Collection</p>
+                </div>
+            </div>
+        </div>
+
     </div>
-    <!-- Video 3 -->
-    <div class="video-container">
-        <iframe
-            src="https://hdplay4u.tv/tt40415766"
-            allowfullscreen
-            allow="autoplay; encrypted-media; fullscreen; picture-in-picture; clipboard-write"
-            referrerpolicy="origin-when-cross-origin"
-            loading="lazy">
-        </iframe>
-    </div>
+</main>
+
+<footer>
+    © 2026 VideoHub. All Rights Reserved.
+</footer>
+
 </body>
 </html>
