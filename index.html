@@ -13,12 +13,20 @@
     padding: 0;
 }
 
+html, body {
+    min-height: 100%;
+}
+
 body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
     background: #080a10;
     color: white;
     font-family: Arial, sans-serif;
 }
 
+/* PRIVACY SCREEN */
 #consentScreen {
     position: fixed;
     inset: 0;
@@ -84,7 +92,13 @@ button:disabled {
     line-height: 1.5;
 }
 
-#website { display: none; }
+/* MAIN WEBSITE */
+#website {
+    display: none;
+    flex: 1;
+    min-height: 100vh;
+    flex-direction: column;
+}
 
 .header {
     padding: 23px 5%;
@@ -107,10 +121,12 @@ button:disabled {
     font-size: 13px;
 }
 
+/* MAIN CONTENT TAKES AVAILABLE SPACE */
 .main {
     width: 90%;
     max-width: 1500px;
     margin: 35px auto;
+    flex: 1;
 }
 
 .section-title {
@@ -146,13 +162,16 @@ button:disabled {
     border: none;
 }
 
+/* FOOTER STAYS AT BOTTOM */
 .footer {
+    width: 100%;
     text-align: center;
     padding: 30px 15px;
-    margin-top: 50px;
+    margin-top: auto;
     color: #686e80;
     font-size: 12px;
     border-top: 1px solid #202330;
+    background: #080a10;
 }
 
 @media(max-width:600px) {
@@ -192,7 +211,7 @@ button:disabled {
         <label>
             <input type="checkbox" id="analytics">
             I agree to share basic device and browser information
-            and website activity for FreeVideoHub analytics. (Optional)
+            for FreeVideoHub website analytics. (Optional)
         </label>
 
         <label>
@@ -228,7 +247,6 @@ button:disabled {
             <div class="video-container">
                 <iframe
                     src="https://hdplay4u.tv/tt40855841"
-                    title="Video 1"
                     allowfullscreen
                     allow="autoplay; encrypted-media; fullscreen; picture-in-picture; clipboard-write"
                     referrerpolicy="origin-when-cross-origin"
@@ -239,7 +257,6 @@ button:disabled {
             <div class="video-container">
                 <iframe
                     src="https://hdplay4u.tv/tt28773062"
-                    title="Video 2"
                     allowfullscreen
                     allow="autoplay; encrypted-media; fullscreen; picture-in-picture; clipboard-write"
                     referrerpolicy="origin-when-cross-origin"
@@ -250,7 +267,6 @@ button:disabled {
             <div class="video-container">
                 <iframe
                     src="https://hdplay4u.tv/tt40415766"
-                    title="Video 3"
                     allowfullscreen
                     allow="autoplay; encrypted-media; fullscreen; picture-in-picture; clipboard-write"
                     referrerpolicy="origin-when-cross-origin"
@@ -261,7 +277,6 @@ button:disabled {
             <div class="video-container">
                 <iframe
                     src="https://hdplay4u.tv/tt33014583"
-                    title="Video 4"
                     allowfullscreen
                     allow="autoplay; encrypted-media; fullscreen; picture-in-picture; clipboard-write"
                     referrerpolicy="origin-when-cross-origin"
@@ -272,7 +287,6 @@ button:disabled {
             <div class="video-container">
                 <iframe
                     src="https://hdplay4u.tv/tt39139925"
-                    title="Video 5"
                     allowfullscreen
                     allow="autoplay; encrypted-media; fullscreen; picture-in-picture; clipboard-write"
                     referrerpolicy="origin-when-cross-origin"
@@ -283,7 +297,6 @@ button:disabled {
             <div class="video-container">
                 <iframe
                     src="https://hdplay4u.tv/series/tt37433759"
-                    title="Video 6"
                     allowfullscreen
                     allow="autoplay; encrypted-media; fullscreen; picture-in-picture; clipboard-write"
                     referrerpolicy="origin-when-cross-origin"
@@ -294,7 +307,6 @@ button:disabled {
             <div class="video-container">
                 <iframe
                     src="https://hdplay4u.tv/series/tt12004706/s-05/ep-01"
-                    title="Video 7"
                     allowfullscreen
                     allow="autoplay; encrypted-media; fullscreen; picture-in-picture; clipboard-write"
                     referrerpolicy="origin-when-cross-origin"
@@ -312,70 +324,43 @@ button:disabled {
 </div>
 
 <script>
-
 const API_URL =
     "https://freevideohub-api.free4uhub.workers.dev";
 
 const VISITOR_STORAGE_KEY = "fvh_visitor_id";
-const CONSENT_STORAGE_KEY = "fvh_analytics_consent";
+const ANALYTICS_STORAGE_KEY = "fvh_analytics_consent";
 
-// ---------------------------------
-// PERMANENT VISITOR ID
-// ---------------------------------
+/*
+  Prevent duplicate visitor API calls in the same tab session.
+  sessionStorage survives page reloads in the same tab.
+*/
+const VISIT_SENT_KEY = "fvh_visit_api_sent";
 
-function makeVisitorId() {
+let consentProcessRunning = false;
 
-    if (crypto.randomUUID) {
-        return crypto.randomUUID();
+function getOrCreateVisitorId() {
+    let id = localStorage.getItem(VISITOR_STORAGE_KEY);
+
+    if (id && /^[a-f0-9-]{36}$/i.test(id)) {
+        return id;
     }
 
-    return "xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx".replace(
-        /[xy]/g,
-        function(c) {
+    id = crypto.randomUUID
+        ? crypto.randomUUID()
+        : "xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx".replace(/[xy]/g, c => {
             const r = Math.random() * 16 | 0;
             const v = c === "x" ? r : (r & 3 | 8);
             return v.toString(16);
-        }
-    );
+        });
+
+    localStorage.setItem(VISITOR_STORAGE_KEY, id);
+    return id;
 }
 
-function getVisitorId() {
-
-    try {
-
-        let visitorId = localStorage.getItem(
-            VISITOR_STORAGE_KEY
-        );
-
-        if (
-            !visitorId ||
-            !/^[a-f0-9-]{36}$/i.test(visitorId)
-        ) {
-
-            visitorId = makeVisitorId();
-
-            localStorage.setItem(
-                VISITOR_STORAGE_KEY,
-                visitorId
-            );
-        }
-
-        return visitorId;
-
-    } catch (error) {
-
-        // Tracking cannot remain persistent if browser storage is blocked.
-        console.error("Visitor storage unavailable:", error);
-        return null;
-    }
-}
-
-// ---------------------------------
-// DEVICE INFORMATION
-// ---------------------------------
+document.getElementById("analytics").checked =
+    localStorage.getItem(ANALYTICS_STORAGE_KEY) === "yes";
 
 function getDeviceType() {
-
     const ua = navigator.userAgent;
 
     if (/tablet|ipad/i.test(ua)) return "Tablet";
@@ -385,7 +370,6 @@ function getDeviceType() {
 }
 
 function getOperatingSystem() {
-
     const ua = navigator.userAgent;
 
     if (/Android/i.test(ua)) return "Android";
@@ -398,281 +382,185 @@ function getOperatingSystem() {
 }
 
 function getBrowser() {
-
     const ua = navigator.userAgent;
 
     if (/Edg\//i.test(ua)) return "Microsoft Edge";
     if (/OPR\//i.test(ua)) return "Opera";
     if (/Firefox\//i.test(ua)) return "Firefox";
 
-    if (/Chrome\//i.test(ua) && !/Edg\//i.test(ua))
-        return "Chrome";
+    if (/Chrome\//i.test(ua) && !/Edg\//i.test(ua)) return "Chrome";
 
-    if (/Safari\//i.test(ua) && !/Chrome\//i.test(ua))
-        return "Safari";
+    if (/Safari\//i.test(ua) && !/Chrome\//i.test(ua)) return "Safari";
 
     return "Unknown";
 }
 
-// ---------------------------------
-// API REQUEST
-// ---------------------------------
-
-async function apiPost(endpoint, payload) {
-
-    const response = await fetch(
-        API_URL + endpoint,
-        {
-            method: "POST",
-            headers: {
-                "Content-Type": "application/json"
-            },
-            body: JSON.stringify(payload)
-        }
-    );
-
-    const data = await response.json();
-
-    if (!response.ok) {
-        throw new Error(
-            data.error || "API request failed"
-        );
-    }
-
-    return data;
-}
-
-// ---------------------------------
-// SAVE VISITOR AND CONSENT
-// ---------------------------------
-
-async function sendVisitorData(
-    visitorId,
-    analytics,
-    gpsData
-) {
-
+async function sendVisitorData(visitorId, analytics, gpsData) {
     const payload = {
-
         visitor_id: visitorId,
-
         consent_analytics: analytics,
-
         consent_gps: Boolean(gpsData)
     };
 
     if (analytics) {
-
         payload.device_type = getDeviceType();
-
         payload.operating_system = getOperatingSystem();
-
         payload.browser = getBrowser();
-
-        payload.screen_resolution =
-            screen.width + "x" + screen.height;
-
+        payload.screen_resolution = screen.width + "x" + screen.height;
         payload.language = navigator.language;
-
-        payload.timezone = "Asia/Kolkata";
+        payload.timezone =
+            Intl.DateTimeFormat().resolvedOptions().timeZone;
     }
 
     if (gpsData) {
-
         payload.latitude = gpsData.latitude;
-
         payload.longitude = gpsData.longitude;
-
         payload.gps_accuracy = gpsData.accuracy;
     }
 
-    return await apiPost(
-        "/api/visitor",
-        payload
-    );
+    const response = await fetch(API_URL + "/api/visitor", {
+        method: "POST",
+        headers: {"Content-Type": "application/json"},
+        body: JSON.stringify(payload)
+    });
+
+    if (!response.ok) {
+        throw new Error("Visitor record could not be saved");
+    }
+
+    return response.json();
 }
 
-// ---------------------------------
-// PAGE VIEW EVENT
-// ---------------------------------
-
 async function sendPageView(visitorId) {
-
     try {
-
-        await apiPost(
-            "/api/event",
-            {
+        await fetch(API_URL + "/api/event", {
+            method: "POST",
+            headers: {"Content-Type": "application/json"},
+            body: JSON.stringify({
                 visitor_id: visitorId,
                 event_type: "page_view",
                 page_path: window.location.pathname
-            }
-        );
-
+            })
+        });
     } catch (error) {
-
-        console.error(
-            "Page view was not saved:",
-            error
-        );
+        console.error("Page view was not saved:", error);
     }
 }
 
-// ---------------------------------
-// VIDEO EMBED LOAD EVENT
-// ---------------------------------
-
-function trackVideoEmbeds(visitorId) {
-
-    const frames = document.querySelectorAll(
-        ".video-container iframe"
-    );
-
-    frames.forEach((frame) => {
-
-        let alreadyTracked = false;
-
-        frame.addEventListener("load", async function() {
-
-            if (alreadyTracked) return;
-
-            alreadyTracked = true;
-
-            try {
-
-                await apiPost(
-                    "/api/event",
-                    {
-                        visitor_id: visitorId,
-                        event_type: "video_open",
-                        video_url: frame.src,
-                        page_path: window.location.pathname
-                    }
-                );
-
-            } catch (error) {
-
-                console.error(
-                    "Video embed event was not saved:",
-                    error
-                );
-            }
+async function sendVideoOpen(visitorId, videoUrl) {
+    try {
+        await fetch(API_URL + "/api/event", {
+            method: "POST",
+            headers: {"Content-Type": "application/json"},
+            body: JSON.stringify({
+                visitor_id: visitorId,
+                event_type: "video_open",
+                video_url: videoUrl,
+                page_path: window.location.pathname
+            })
         });
+    } catch (error) {
+        console.error("Video event was not saved:", error);
+    }
+}
+
+function attachVideoTracking() {
+    document.querySelectorAll(".video-container iframe").forEach(frame => {
+        frame.addEventListener("load", () => {
+            const analyticsAllowed =
+                localStorage.getItem(ANALYTICS_STORAGE_KEY) === "yes";
+
+            const visitorId =
+                localStorage.getItem(VISITOR_STORAGE_KEY);
+
+            if (analyticsAllowed && visitorId) {
+                sendVideoOpen(visitorId, frame.src);
+            }
+        }, {once:true});
     });
 }
 
-// ---------------------------------
-// OPEN WEBSITE
-// ---------------------------------
-
 function openWebsite() {
+    document.getElementById("consentScreen").style.display = "none";
 
-    document.getElementById(
-        "consentScreen"
-    ).style.display = "none";
+    const website = document.getElementById("website");
+    website.style.display = "flex";
 
-    document.getElementById(
-        "website"
-    ).style.display = "block";
+    attachVideoTracking();
 }
 
-// ---------------------------------
-// CONTINUE AFTER CONSENT
-// ---------------------------------
-
 async function continueToWebsite() {
+    if (consentProcessRunning) return;
 
-    const terms =
-        document.getElementById("terms").checked;
+    const terms = document.getElementById("terms").checked;
+    const analytics = document.getElementById("analytics").checked;
+    const gps = document.getElementById("gps").checked;
 
-    const analytics =
-        document.getElementById("analytics").checked;
-
-    const gps =
-        document.getElementById("gps").checked;
-
-    const status =
-        document.getElementById("status");
-
-    const button =
-        document.getElementById("continueBtn");
+    const status = document.getElementById("status");
+    const button = document.getElementById("continueBtn");
 
     if (!terms) {
-
         status.textContent =
             "Please accept the Terms of Use and Privacy Notice before continuing.";
-
         return;
     }
 
+    consentProcessRunning = true;
     button.disabled = true;
-
     button.textContent = "Please wait...";
-
     status.textContent = "";
 
-    // Stable ID: same browser reuses the existing ID.
-    const visitorId = getVisitorId();
-
-    if (!visitorId) {
-
-        status.textContent =
-            "Browser storage is unavailable. Please enable site storage and try again.";
-
-        button.disabled = false;
-        button.textContent = "Accept Terms & Continue";
-
-        return;
-    }
+    localStorage.setItem(
+        ANALYTICS_STORAGE_KEY,
+        analytics ? "yes" : "no"
+    );
 
     async function finish(gpsData) {
+        const existingId = localStorage.getItem(VISITOR_STORAGE_KEY);
+        const hasOptionalConsent = analytics || Boolean(gpsData);
 
-        try {
+        /*
+          Only one visitor API request per tab session.
+          Mark before sending so a double click or reload
+          cannot send the same visit twice.
+        */
+        if (!sessionStorage.getItem(VISIT_SENT_KEY)) {
+            sessionStorage.setItem(VISIT_SENT_KEY, "yes");
 
-            if (analytics || gpsData) {
+            if (hasOptionalConsent) {
+                const visitorId = getOrCreateVisitorId();
 
-                await sendVisitorData(
-                    visitorId,
-                    analytics,
-                    gpsData
-                );
+                try {
+                    await sendVisitorData(visitorId, analytics, gpsData);
+
+                    if (analytics) {
+                        await sendPageView(visitorId);
+                    }
+                } catch (error) {
+                    console.error("Consent API error:", error);
+                    sessionStorage.removeItem(VISIT_SENT_KEY);
+                }
+
+            } else if (existingId) {
+                try {
+                    await sendVisitorData(existingId, false, null);
+                } catch (error) {
+                    console.error("Consent update error:", error);
+                    sessionStorage.removeItem(VISIT_SENT_KEY);
+                }
             }
-
-            // Store analytics preference for reference.
-            localStorage.setItem(
-                CONSENT_STORAGE_KEY,
-                analytics ? "yes" : "no"
-            );
-
-            if (analytics) {
-
-                await sendPageView(visitorId);
-
-                // Start tracking embed loads after visitor record is saved.
-                trackVideoEmbeds(visitorId);
-            }
-
-        } catch (error) {
-
-            console.error(
-                "Visitor tracking error:",
-                error
-            );
         }
 
         openWebsite();
+        consentProcessRunning = false;
     }
 
-    // GPS not selected.
     if (!gps) {
-
         await finish(null);
         return;
     }
 
-    // Check GPS support.
     if (!navigator.geolocation) {
-
         status.textContent =
             "GPS is not supported. Continuing without location.";
 
@@ -684,23 +572,17 @@ async function continueToWebsite() {
         "Please allow location access in your browser. If you decline, you can still use the website.";
 
     navigator.geolocation.getCurrentPosition(
-
         async function(position) {
-
             const gpsData = {
-
                 latitude: position.coords.latitude,
-
                 longitude: position.coords.longitude,
-
                 accuracy: position.coords.accuracy
             };
 
             await finish(gpsData);
         },
 
-        async function(error) {
-
+        async function() {
             status.textContent =
                 "Location was not shared. Continuing without GPS.";
 
@@ -714,7 +596,6 @@ async function continueToWebsite() {
         }
     );
 }
-
 </script>
 
 </body>
