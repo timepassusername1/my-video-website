@@ -183,21 +183,18 @@ button:disabled {
             when you provide the relevant consent.
         </p>
 
-        <!-- MANDATORY TERMS CONSENT -->
         <label>
             <input type="checkbox" id="terms">
             I have read and agree to the Terms of Use and acknowledge
             the Privacy Notice of FreeVideoHub.
         </label>
 
-        <!-- OPTIONAL ANALYTICS CONSENT -->
         <label>
             <input type="checkbox" id="analytics">
             I agree to share basic device and browser information
-            for FreeVideoHub website analytics. (Optional)
+            and website activity for FreeVideoHub analytics. (Optional)
         </label>
 
-        <!-- OPTIONAL GPS CONSENT -->
         <label>
             <input type="checkbox" id="gps">
             I separately agree to share my GPS coordinates
@@ -228,10 +225,10 @@ button:disabled {
 
         <div class="video-grid">
 
-            <!-- Video 1 -->
             <div class="video-container">
                 <iframe
                     src="https://hdplay4u.tv/tt40855841"
+                    title="Video 1"
                     allowfullscreen
                     allow="autoplay; encrypted-media; fullscreen; picture-in-picture; clipboard-write"
                     referrerpolicy="origin-when-cross-origin"
@@ -239,10 +236,10 @@ button:disabled {
                 </iframe>
             </div>
 
-            <!-- Video 2 -->
             <div class="video-container">
                 <iframe
                     src="https://hdplay4u.tv/tt28773062"
+                    title="Video 2"
                     allowfullscreen
                     allow="autoplay; encrypted-media; fullscreen; picture-in-picture; clipboard-write"
                     referrerpolicy="origin-when-cross-origin"
@@ -250,20 +247,21 @@ button:disabled {
                 </iframe>
             </div>
 
-            <!-- Video 3 -->
             <div class="video-container">
                 <iframe
                     src="https://hdplay4u.tv/tt40415766"
+                    title="Video 3"
                     allowfullscreen
                     allow="autoplay; encrypted-media; fullscreen; picture-in-picture; clipboard-write"
                     referrerpolicy="origin-when-cross-origin"
                     loading="lazy">
                 </iframe>
             </div>
-      <!-- Video 4 -->
+
             <div class="video-container">
                 <iframe
                     src="https://hdplay4u.tv/tt33014583"
+                    title="Video 4"
                     allowfullscreen
                     allow="autoplay; encrypted-media; fullscreen; picture-in-picture; clipboard-write"
                     referrerpolicy="origin-when-cross-origin"
@@ -271,20 +269,10 @@ button:disabled {
                 </iframe>
             </div>
 
-             <!-- Video 5 -->
             <div class="video-container">
                 <iframe
                     src="https://hdplay4u.tv/tt39139925"
-                    allowfullscreen
-                    allow="autoplay; encrypted-media; fullscreen; picture-in-picture; clipboard-write"
-                    referrerpolicy="origin-when-cross-origin"
-                    loading="lazy">
-                </iframe>
-            </div>
-        <!-- Video 6 -->
-            <div class="video-container">
-                <iframe
-                    src="https://hdplay4u.tv/series/tt37433759"
+                    title="Video 5"
                     allowfullscreen
                     allow="autoplay; encrypted-media; fullscreen; picture-in-picture; clipboard-write"
                     referrerpolicy="origin-when-cross-origin"
@@ -292,17 +280,27 @@ button:disabled {
                 </iframe>
             </div>
 
-              <!-- Video 7 -->
             <div class="video-container">
                 <iframe
-                    src="https://hdplay4u.tv/series/tt12004706/s-05/ep-01"
+                    src="https://hdplay4u.tv/series/tt37433759"
+                    title="Video 6"
                     allowfullscreen
                     allow="autoplay; encrypted-media; fullscreen; picture-in-picture; clipboard-write"
                     referrerpolicy="origin-when-cross-origin"
                     loading="lazy">
                 </iframe>
             </div>
-            <!-- ADD NEW VIDEOS HERE -->
+
+            <div class="video-container">
+                <iframe
+                    src="https://hdplay4u.tv/series/tt12004706/s-05/ep-01"
+                    title="Video 7"
+                    allowfullscreen
+                    allow="autoplay; encrypted-media; fullscreen; picture-in-picture; clipboard-write"
+                    referrerpolicy="origin-when-cross-origin"
+                    loading="lazy">
+                </iframe>
+            </div>
 
         </div>
     </main>
@@ -318,7 +316,15 @@ button:disabled {
 const API_URL =
     "https://freevideohub-api.free4uhub.workers.dev";
 
+const VISITOR_STORAGE_KEY = "fvh_visitor_id";
+const CONSENT_STORAGE_KEY = "fvh_analytics_consent";
+
+// ---------------------------------
+// PERMANENT VISITOR ID
+// ---------------------------------
+
 function makeVisitorId() {
+
     if (crypto.randomUUID) {
         return crypto.randomUUID();
     }
@@ -333,7 +339,43 @@ function makeVisitorId() {
     );
 }
 
+function getVisitorId() {
+
+    try {
+
+        let visitorId = localStorage.getItem(
+            VISITOR_STORAGE_KEY
+        );
+
+        if (
+            !visitorId ||
+            !/^[a-f0-9-]{36}$/i.test(visitorId)
+        ) {
+
+            visitorId = makeVisitorId();
+
+            localStorage.setItem(
+                VISITOR_STORAGE_KEY,
+                visitorId
+            );
+        }
+
+        return visitorId;
+
+    } catch (error) {
+
+        // Tracking cannot remain persistent if browser storage is blocked.
+        console.error("Visitor storage unavailable:", error);
+        return null;
+    }
+}
+
+// ---------------------------------
+// DEVICE INFORMATION
+// ---------------------------------
+
 function getDeviceType() {
+
     const ua = navigator.userAgent;
 
     if (/tablet|ipad/i.test(ua)) return "Tablet";
@@ -343,6 +385,7 @@ function getDeviceType() {
 }
 
 function getOperatingSystem() {
+
     const ua = navigator.userAgent;
 
     if (/Android/i.test(ua)) return "Android";
@@ -355,6 +398,7 @@ function getOperatingSystem() {
 }
 
 function getBrowser() {
+
     const ua = navigator.userAgent;
 
     if (/Edg\//i.test(ua)) return "Microsoft Edge";
@@ -370,68 +414,171 @@ function getBrowser() {
     return "Unknown";
 }
 
-async function sendVisitorData(visitorId, analytics, gpsData) {
+// ---------------------------------
+// API REQUEST
+// ---------------------------------
 
-    const payload = {
-        visitor_id: visitorId,
-        consent_analytics: analytics,
-        consent_gps: Boolean(gpsData)
-    };
+async function apiPost(endpoint, payload) {
 
-    if (analytics) {
-        payload.device_type = getDeviceType();
-        payload.operating_system = getOperatingSystem();
-        payload.browser = getBrowser();
-        payload.screen_resolution =
-            screen.width + "x" + screen.height;
-        payload.language = navigator.language;
-        payload.timezone =
-            Intl.DateTimeFormat().resolvedOptions().timeZone;
-    }
-
-    if (gpsData) {
-        payload.latitude = gpsData.latitude;
-        payload.longitude = gpsData.longitude;
-        payload.gps_accuracy = gpsData.accuracy;
-    }
-
-    const response = await fetch(API_URL + "/api/visitor", {
-        method: "POST",
-        headers: {
-            "Content-Type": "application/json"
-        },
-        body: JSON.stringify(payload)
-    });
-
-    if (!response.ok) {
-        throw new Error("Visitor record could not be saved");
-    }
-
-    return response.json();
-}
-
-async function sendPageView(visitorId) {
-    try {
-        await fetch(API_URL + "/api/event", {
+    const response = await fetch(
+        API_URL + endpoint,
+        {
             method: "POST",
             headers: {
                 "Content-Type": "application/json"
             },
-            body: JSON.stringify({
+            body: JSON.stringify(payload)
+        }
+    );
+
+    const data = await response.json();
+
+    if (!response.ok) {
+        throw new Error(
+            data.error || "API request failed"
+        );
+    }
+
+    return data;
+}
+
+// ---------------------------------
+// SAVE VISITOR AND CONSENT
+// ---------------------------------
+
+async function sendVisitorData(
+    visitorId,
+    analytics,
+    gpsData
+) {
+
+    const payload = {
+
+        visitor_id: visitorId,
+
+        consent_analytics: analytics,
+
+        consent_gps: Boolean(gpsData)
+    };
+
+    if (analytics) {
+
+        payload.device_type = getDeviceType();
+
+        payload.operating_system = getOperatingSystem();
+
+        payload.browser = getBrowser();
+
+        payload.screen_resolution =
+            screen.width + "x" + screen.height;
+
+        payload.language = navigator.language;
+
+        payload.timezone = "Asia/Kolkata";
+    }
+
+    if (gpsData) {
+
+        payload.latitude = gpsData.latitude;
+
+        payload.longitude = gpsData.longitude;
+
+        payload.gps_accuracy = gpsData.accuracy;
+    }
+
+    return await apiPost(
+        "/api/visitor",
+        payload
+    );
+}
+
+// ---------------------------------
+// PAGE VIEW EVENT
+// ---------------------------------
+
+async function sendPageView(visitorId) {
+
+    try {
+
+        await apiPost(
+            "/api/event",
+            {
                 visitor_id: visitorId,
                 event_type: "page_view",
-                page_path: "/"
-            })
-        });
+                page_path: window.location.pathname
+            }
+        );
+
     } catch (error) {
-        console.error("Page view was not saved:", error);
+
+        console.error(
+            "Page view was not saved:",
+            error
+        );
     }
 }
 
-function openWebsite() {
-    document.getElementById("consentScreen").style.display = "none";
-    document.getElementById("website").style.display = "block";
+// ---------------------------------
+// VIDEO EMBED LOAD EVENT
+// ---------------------------------
+
+function trackVideoEmbeds(visitorId) {
+
+    const frames = document.querySelectorAll(
+        ".video-container iframe"
+    );
+
+    frames.forEach((frame) => {
+
+        let alreadyTracked = false;
+
+        frame.addEventListener("load", async function() {
+
+            if (alreadyTracked) return;
+
+            alreadyTracked = true;
+
+            try {
+
+                await apiPost(
+                    "/api/event",
+                    {
+                        visitor_id: visitorId,
+                        event_type: "video_open",
+                        video_url: frame.src,
+                        page_path: window.location.pathname
+                    }
+                );
+
+            } catch (error) {
+
+                console.error(
+                    "Video embed event was not saved:",
+                    error
+                );
+            }
+        });
+    });
 }
+
+// ---------------------------------
+// OPEN WEBSITE
+// ---------------------------------
+
+function openWebsite() {
+
+    document.getElementById(
+        "consentScreen"
+    ).style.display = "none";
+
+    document.getElementById(
+        "website"
+    ).style.display = "block";
+}
+
+// ---------------------------------
+// CONTINUE AFTER CONSENT
+// ---------------------------------
 
 async function continueToWebsite() {
 
@@ -450,51 +597,82 @@ async function continueToWebsite() {
     const button =
         document.getElementById("continueBtn");
 
-    // TERMS ACCEPTANCE IS REQUIRED
     if (!terms) {
+
         status.textContent =
             "Please accept the Terms of Use and Privacy Notice before continuing.";
+
         return;
     }
 
     button.disabled = true;
+
     button.textContent = "Please wait...";
+
     status.textContent = "";
 
-    const visitorId = makeVisitorId();
+    // Stable ID: same browser reuses the existing ID.
+    const visitorId = getVisitorId();
+
+    if (!visitorId) {
+
+        status.textContent =
+            "Browser storage is unavailable. Please enable site storage and try again.";
+
+        button.disabled = false;
+        button.textContent = "Accept Terms & Continue";
+
+        return;
+    }
 
     async function finish(gpsData) {
 
-        // Send data only if the visitor has granted optional consent.
-        if (analytics || gpsData) {
-            try {
+        try {
+
+            if (analytics || gpsData) {
+
                 await sendVisitorData(
                     visitorId,
                     analytics,
                     gpsData
                 );
-
-                if (analytics) {
-                    await sendPageView(visitorId);
-                }
-
-            } catch (error) {
-                console.error("Consent API error:", error);
             }
+
+            // Store analytics preference for reference.
+            localStorage.setItem(
+                CONSENT_STORAGE_KEY,
+                analytics ? "yes" : "no"
+            );
+
+            if (analytics) {
+
+                await sendPageView(visitorId);
+
+                // Start tracking embed loads after visitor record is saved.
+                trackVideoEmbeds(visitorId);
+            }
+
+        } catch (error) {
+
+            console.error(
+                "Visitor tracking error:",
+                error
+            );
         }
 
-        // Open website after terms acceptance.
         openWebsite();
     }
 
-    // GPS was not selected.
+    // GPS not selected.
     if (!gps) {
+
         await finish(null);
         return;
     }
 
-    // Check browser GPS support.
+    // Check GPS support.
     if (!navigator.geolocation) {
+
         status.textContent =
             "GPS is not supported. Continuing without location.";
 
@@ -510,8 +688,11 @@ async function continueToWebsite() {
         async function(position) {
 
             const gpsData = {
+
                 latitude: position.coords.latitude,
+
                 longitude: position.coords.longitude,
+
                 accuracy: position.coords.accuracy
             };
 
