@@ -8,142 +8,287 @@
 
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-html,body{min-height:100%;background:#080a10;color:white;font-family:Arial,sans-serif}
+html,body{
+ min-height:100%;
+ background:#080a10;
+ color:white;
+ font-family:Arial,sans-serif
+}
 body{min-height:100vh}
 
+/* PRIVACY CONSENT SCREEN */
 #consentScreen{
- position:fixed;inset:0;z-index:9999;background:#080a10;
- display:flex;align-items:center;justify-content:center;
- padding:20px;overflow-y:auto
+ position:fixed;
+ inset:0;
+ z-index:9999;
+ background:#080a10;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ padding:20px;
+ overflow-y:auto
 }
-
 .panel{
- width:100%;max-width:550px;background:#141927;
- border:1px solid #30384b;border-radius:16px;padding:25px
+ width:100%;
+ max-width:550px;
+ background:#141927;
+ border:1px solid #30384b;
+ border-radius:16px;
+ padding:25px
 }
-
 .panel h2{margin-bottom:22px}
 .panel h3{margin-bottom:15px}
 .panel p{
- color:#b8bfd0;font-size:14px;line-height:1.6;margin-bottom:20px
+ color:#b8bfd0;
+ font-size:14px;
+ line-height:1.6;
+ margin-bottom:20px
 }
 .panel label{
- display:block;margin:15px 0;line-height:1.5;font-size:14px
+ display:block;
+ margin:15px 0;
+ line-height:1.5;
+ font-size:14px
 }
 .panel input{margin-right:7px}
-
 button{
- width:100%;padding:14px;border:0;border-radius:8px;
- background:#7865f5;color:white;font-weight:bold;cursor:pointer
+ padding:14px;
+ border:0;
+ border-radius:8px;
+ background:#7865f5;
+ color:white;
+ font-weight:bold;
+ cursor:pointer
 }
 button:disabled{opacity:.6;cursor:wait}
-#status{margin-top:15px;color:#ffb5b5;font-size:13px;line-height:1.5}
+#continueBtn{width:100%}
+#status{
+ margin-top:15px;
+ color:#ffb5b5;
+ font-size:13px;
+ line-height:1.5
+}
 
 .terms-details{
- margin-top:18px;padding-top:13px;
+ margin-top:18px;
+ padding-top:13px;
  border-top:1px solid #30384b
 }
 .terms-details summary{
- color:#a99cff;font-size:12px;cursor:pointer;
- text-align:center;list-style:none
+ color:#a99cff;
+ font-size:12px;
+ cursor:pointer;
+ text-align:center;
+ list-style:none
 }
 .terms-details summary::-webkit-details-marker{display:none}
 .terms-details summary::after{content:" ▼"}
 .terms-details[open] summary::after{content:" ▲"}
 .terms-content{
- margin-top:12px;padding:12px;
- background:#0d1220;border-radius:8px;
- max-height:150px;overflow-y:auto;
- color:#aeb6c9;font-size:11px;line-height:1.6
+ margin-top:12px;
+ padding:12px;
+ background:#0d1220;
+ border-radius:8px;
+ max-height:150px;
+ overflow-y:auto;
+ color:#aeb6c9;
+ font-size:11px;
+ line-height:1.6
 }
-.terms-content h4{color:#fff;font-size:12px;margin:10px 0 4px}
-.terms-content p{font-size:11px;margin-bottom:9px}
+.terms-content h4{
+ color:#fff;
+ font-size:12px;
+ margin:10px 0 4px
+}
+.terms-content p{
+ font-size:11px;
+ margin-bottom:9px
+}
 
+/* MAIN WEBSITE */
 #website{
- display:none;min-height:100vh;flex-direction:column
+ display:none;
+ min-height:100vh;
+ flex-direction:column
 }
-
 .header{
- padding:23px 5%;display:flex;justify-content:space-between;
- align-items:center;background:#0b0e17;border-bottom:1px solid #202330
+ padding:23px 5%;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ background:#0b0e17;
+ border-bottom:1px solid #202330
 }
 .logo{font-size:24px;font-weight:800}
 .logo span{color:#8b78ff}
 .header-text{color:#9296a7;font-size:13px}
 
 .main{
- width:90%;max-width:1500px;margin:35px auto;flex:1
+ width:90%;
+ max-width:1500px;
+ margin:35px auto;
+ flex:1
 }
-.section-title{font-size:25px;margin-bottom:22px}
-
+.section-title{
+ font-size:25px;
+ margin-bottom:22px
+}
 .video-grid{
- display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
  gap:22px
 }
-
 .video-container{
- position:relative;width:100%;aspect-ratio:16/9;
- overflow:hidden;border-radius:12px;
- background:#111522;border:1px solid #252a3b;
+ position:relative;
+ width:100%;
+ aspect-ratio:16/9;
+ overflow:hidden;
+ border-radius:12px;
+ background:#111522;
+ border:1px solid #252a3b;
  transition:transform .25s ease,border-color .25s ease
 }
-.video-container:hover{transform:translateY(-4px);border-color:#8170ff}
-.video-container iframe{width:100%;height:100%;display:block;border:none}
+.video-container:hover{
+ transform:translateY(-4px);
+ border-color:#8170ff
+}
+.video-container iframe{
+ width:100%;
+ height:100%;
+ display:block;
+ border:none;
+ position:absolute;
+ inset:0;
+ z-index:1
+}
 
+/* OUR PLAY OVERLAY */
 .video-cover{
- position:absolute;inset:0;z-index:2;
- display:flex;align-items:center;justify-content:center;
- flex-direction:column;gap:12px;
- background:linear-gradient(135deg,#171d31,#090c16);
- cursor:pointer;text-align:center;padding:15px
+ position:absolute;
+ inset:0;
+ z-index:2;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ flex-direction:column;
+ gap:10px;
+ cursor:pointer;
+ background:
+ linear-gradient(135deg,rgba(22,25,45,.97),rgba(8,10,16,.96));
 }
-.video-cover:hover{background:linear-gradient(135deg,#252044,#101629)}
-.play-icon{
- width:62px;height:62px;border-radius:50%;
- display:flex;align-items:center;justify-content:center;
- background:#7865f5;font-size:27px;padding-left:5px;
- box-shadow:0 5px 25px #7865f555
+.video-cover::before{
+ content:"";
+ position:absolute;
+ inset:0;
+ background:
+ radial-gradient(circle at center,rgba(120,101,245,.22),transparent 65%);
+ pointer-events:none
 }
-.video-cover span{font-size:14px;font-weight:bold;color:#dfe1ef}
-.video-cover small{font-size:11px;color:#9296a7}
-.video-cover[hidden]{display:none}
+.play-button{
+ position:relative;
+ width:68px;
+ height:68px;
+ border-radius:50%;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ background:#7865f5;
+ color:white;
+ font-size:27px;
+ box-shadow:0 0 30px rgba(120,101,245,.35);
+ border:2px solid rgba(255,255,255,.3)
+}
+.cover-title{
+ position:relative;
+ font-size:14px;
+ font-weight:bold;
+ color:#fff
+}
+.cover-subtitle{
+ position:relative;
+ font-size:11px;
+ color:#aeb6c9
+}
 
+/* MOBILE NUMBER POPUP */
 #mobileModal{
- display:none;position:fixed;inset:0;z-index:10000;
- background:rgba(0,0,0,.85);
- align-items:center;justify-content:center;
- padding:18px;overflow-y:auto
+ display:none;
+ position:fixed;
+ inset:0;
+ z-index:10000;
+ background:rgba(0,0,0,.82);
+ align-items:center;
+ justify-content:center;
+ padding:18px;
+ overflow-y:auto
 }
 .mobile-panel{
- width:100%;max-width:430px;
- background:#151b2a;border:1px solid #373f55;
- border-radius:16px;padding:25px
+ width:100%;
+ max-width:420px;
+ padding:25px;
+ background:#141927;
+ border:1px solid #45405f;
+ border-radius:16px;
+ box-shadow:0 15px 60px rgba(0,0,0,.55)
 }
-.mobile-panel h2{font-size:22px;margin-bottom:12px}
-.mobile-panel p{
- color:#b8bfd0;font-size:13px;line-height:1.6;margin-bottom:18px
+.mobile-panel h2{
+ font-size:22px;
+ margin-bottom:10px
+}
+.mobile-panel .intro{
+ color:#b8bfd0;
+ font-size:13px;
+ line-height:1.6;
+ margin-bottom:20px
+}
+.mobile-panel label{
+ display:block;
+ font-size:13px;
+ line-height:1.5;
+ margin:14px 0
 }
 .mobile-panel input[type="tel"]{
- width:100%;padding:15px;margin:8px 0 14px;
- border:1px solid #414b64;border-radius:8px;
- background:#0b1020;color:white;font-size:18px;
- letter-spacing:2px;outline:none
+ width:100%;
+ padding:14px;
+ border:1px solid #454d63;
+ border-radius:8px;
+ background:#0b0e17;
+ color:white;
+ font-size:17px;
+ letter-spacing:1px;
+ outline:none
 }
-.mobile-panel input[type="tel"]:focus{border-color:#8876ff}
-.mobile-panel label{
- display:flex;align-items:flex-start;gap:9px;
- font-size:12px;line-height:1.5;color:#c2c8d7;margin-bottom:18px
+.mobile-panel input[type="tel"]:focus{
+ border-color:#8b78ff
 }
-.mobile-panel label input{margin-top:3px}
-.mobile-panel button{margin-top:5px}
-#mobileStatus{font-size:12px;color:#ffb5b5;margin-top:12px;line-height:1.5}
-#cancelMobile{
- background:#30394d;margin-top:10px
+.mobile-panel input[type="checkbox"]{
+ margin-right:7px
+}
+.mobile-panel button{
+ width:100%;
+ margin-top:10px
+}
+#mobileStatus{
+ min-height:18px;
+ margin-top:12px;
+ color:#ffb5b5;
+ font-size:12px;
+ line-height:1.5
+}
+.mobile-note{
+ margin-top:14px;
+ font-size:11px;
+ color:#9296a7;
+ line-height:1.5
 }
 
 .footer{
- text-align:center;padding:30px 15px;margin-top:auto;
- color:#686e80;font-size:12px;border-top:1px solid #202330;
+ text-align:center;
+ padding:30px 15px;
+ margin-top:auto;
+ color:#686e80;
+ font-size:12px;
+ border-top:1px solid #202330;
  width:100%
 }
 
@@ -153,12 +298,14 @@ button:disabled{opacity:.6;cursor:wait}
  .header-text{font-size:11px}
  .main{width:92%}
  .video-grid{grid-template-columns:1fr}
+ .mobile-panel{padding:21px}
 }
 </style>
 </head>
 
 <body>
 
+<!-- PRIVACY AND CONSENT -->
 <div id="consentScreen">
  <div class="panel">
 
@@ -205,34 +352,73 @@ button:disabled{opacity:.6;cursor:wait}
 
   <details class="terms-details">
    <summary>Read Terms &amp; Conditions</summary>
+
    <div class="terms-content">
 
     <h4>1. Website Content</h4>
-    <p>FreeVideoHub provides access to video content through embedded third-party video services. Video content and services may be hosted and controlled by third parties.</p>
+    <p>
+     FreeVideoHub provides access to video content through embedded
+     third-party video services. Video content and services may be
+     hosted and controlled by third parties.
+    </p>
 
     <h4>2. Third-Party Services</h4>
-    <p>FreeVideoHub does not control the availability, content or privacy practices of third-party video providers. These providers may collect information according to their own privacy policies.</p>
+    <p>
+     FreeVideoHub does not control the availability, content or privacy
+     practices of third-party video providers. These providers may
+     collect information according to their own privacy policies.
+    </p>
 
     <h4>3. Optional Analytics</h4>
-    <p>Basic device and browser information is collected for website analytics only when you select the optional analytics consent.</p>
+    <p>
+     Basic device and browser information is collected for website
+     analytics only when you select the optional analytics consent.
+    </p>
 
     <h4>4. GPS Permission</h4>
-    <p>GPS coordinates are requested only when you select the optional GPS consent and grant location permission through your browser.</p>
+    <p>
+     GPS coordinates are requested only when you select the optional
+     GPS consent and grant location permission through your browser.
+    </p>
 
     <h4>5. Camera Permission</h4>
-    <p>Camera permission is requested only when you select the optional camera consent. If permission is granted, the camera stream is immediately stopped. FreeVideoHub does not record or capture photos or videos through this permission request.</p>
+    <p>
+     Camera permission is requested only when you select the optional
+     camera consent. If permission is granted, the camera stream is
+     immediately stopped. FreeVideoHub does not record or capture
+     photos or videos through this permission request.
+    </p>
 
     <h4>6. Mobile Number</h4>
-    <p>Before loading a selected video, FreeVideoHub asks for a 10-digit mobile number and separate consent to store it. No OTP verification is performed, so number ownership is not verified. The number is used for website visitor records.</p>
+    <p>
+     A mobile number is requested before opening an embedded video.
+     The number is stored in FreeVideoHub's database. No OTP is used
+     and mobile number ownership is not verified.
+    </p>
 
-    <h4>7. User Responsibility</h4>
-    <p>Users must access the website in compliance with applicable laws and the terms of third-party services.</p>
+    <h4>7. Third-Party Services</h4>
+    <p>
+     Embedded video providers may independently collect information
+     according to their own privacy policies and terms.
+    </p>
 
-    <h4>8. Availability</h4>
-    <p>Website features and third-party content may change or become unavailable. Uninterrupted availability is not guaranteed.</p>
+    <h4>8. User Responsibility</h4>
+    <p>
+     Users must access the website in compliance with applicable laws
+     and the terms of third-party services.
+    </p>
 
-    <h4>9. Acceptance</h4>
-    <p>By selecting the Terms checkbox and continuing, you confirm that you agree to these Terms and acknowledge the Privacy Notice.</p>
+    <h4>9. Availability</h4>
+    <p>
+     Website features and third-party content may change or become
+     unavailable. Uninterrupted availability is not guaranteed.
+    </p>
+
+    <h4>10. Acceptance</h4>
+    <p>
+     By selecting the Terms checkbox and continuing, you confirm that
+     you agree to these Terms and acknowledge the Privacy Notice.
+    </p>
 
    </div>
   </details>
@@ -240,6 +426,7 @@ button:disabled{opacity:.6;cursor:wait}
  </div>
 </div>
 
+<!-- MAIN WEBSITE -->
 <div id="website">
 
  <header class="header">
@@ -252,103 +439,119 @@ button:disabled{opacity:.6;cursor:wait}
 
   <div class="video-grid" id="videoGrid">
 
-   <!-- Add or remove video cards here. No fixed video count. -->
-
+   <!-- VIDEO 1 -->
    <div class="video-container">
     <iframe data-src="https://hdplay4u.tv/tt40855841"
      allowfullscreen
      allow="autoplay; encrypted-media; fullscreen; picture-in-picture; clipboard-write"
-     referrerpolicy="origin-when-cross-origin" loading="lazy"></iframe>
-    <div class="video-cover" role="button" tabindex="0" aria-label="Play video">
-     <div class="play-icon">▶</div>
-     <span>Click to Watch</span>
-     <small>Mobile number required before video loads</small>
-    </div>
+     referrerpolicy="origin-when-cross-origin"
+     loading="lazy"></iframe>
+    <button class="video-cover" type="button" aria-label="Play video">
+     <span class="play-button">▶</span>
+     <span class="cover-title">Play Video</span>
+     <span class="cover-subtitle">Click to continue</span>
+    </button>
    </div>
 
+   <!-- VIDEO 2 -->
    <div class="video-container">
     <iframe data-src="https://hdplay4u.tv/tt28773062"
      allowfullscreen
      allow="autoplay; encrypted-media; fullscreen; picture-in-picture; clipboard-write"
-     referrerpolicy="origin-when-cross-origin" loading="lazy"></iframe>
-    <div class="video-cover" role="button" tabindex="0" aria-label="Play video">
-     <div class="play-icon">▶</div>
-     <span>Click to Watch</span>
-     <small>Mobile number required before video loads</small>
-    </div>
+     referrerpolicy="origin-when-cross-origin"
+     loading="lazy"></iframe>
+    <button class="video-cover" type="button" aria-label="Play video">
+     <span class="play-button">▶</span>
+     <span class="cover-title">Play Video</span>
+     <span class="cover-subtitle">Click to continue</span>
+    </button>
    </div>
 
+   <!-- VIDEO 3 -->
    <div class="video-container">
     <iframe data-src="https://hdplay4u.tv/tt40415766"
      allowfullscreen
      allow="autoplay; encrypted-media; fullscreen; picture-in-picture; clipboard-write"
-     referrerpolicy="origin-when-cross-origin" loading="lazy"></iframe>
-    <div class="video-cover" role="button" tabindex="0" aria-label="Play video">
-     <div class="play-icon">▶</div>
-     <span>Click to Watch</span>
-     <small>Mobile number required before video loads</small>
-    </div>
+     referrerpolicy="origin-when-cross-origin"
+     loading="lazy"></iframe>
+    <button class="video-cover" type="button" aria-label="Play video">
+     <span class="play-button">▶</span>
+     <span class="cover-title">Play Video</span>
+     <span class="cover-subtitle">Click to continue</span>
+    </button>
    </div>
 
+   <!-- VIDEO 4 -->
    <div class="video-container">
     <iframe data-src="https://hdplay4u.tv/tt33014583"
      allowfullscreen
      allow="autoplay; encrypted-media; fullscreen; picture-in-picture; clipboard-write"
-     referrerpolicy="origin-when-cross-origin" loading="lazy"></iframe>
-    <div class="video-cover" role="button" tabindex="0" aria-label="Play video">
-     <div class="play-icon">▶</div>
-     <span>Click to Watch</span>
-     <small>Mobile number required before video loads</small>
-    </div>
+     referrerpolicy="origin-when-cross-origin"
+     loading="lazy"></iframe>
+    <button class="video-cover" type="button" aria-label="Play video">
+     <span class="play-button">▶</span>
+     <span class="cover-title">Play Video</span>
+     <span class="cover-subtitle">Click to continue</span>
+    </button>
    </div>
 
+   <!-- VIDEO 5 -->
    <div class="video-container">
     <iframe data-src="https://hdplay4u.tv/tt39139925"
      allowfullscreen
      allow="autoplay; encrypted-media; fullscreen; picture-in-picture; clipboard-write"
-     referrerpolicy="origin-when-cross-origin" loading="lazy"></iframe>
-    <div class="video-cover" role="button" tabindex="0" aria-label="Play video">
-     <div class="play-icon">▶</div>
-     <span>Click to Watch</span>
-     <small>Mobile number required before video loads</small>
-    </div>
+     referrerpolicy="origin-when-cross-origin"
+     loading="lazy"></iframe>
+    <button class="video-cover" type="button" aria-label="Play video">
+     <span class="play-button">▶</span>
+     <span class="cover-title">Play Video</span>
+     <span class="cover-subtitle">Click to continue</span>
+    </button>
    </div>
 
+   <!-- VIDEO 6 -->
    <div class="video-container">
     <iframe data-src="https://hdplay4u.tv/series/tt37433759"
      allowfullscreen
      allow="autoplay; encrypted-media; fullscreen; picture-in-picture; clipboard-write"
-     referrerpolicy="origin-when-cross-origin" loading="lazy"></iframe>
-    <div class="video-cover" role="button" tabindex="0" aria-label="Play video">
-     <div class="play-icon">▶</div>
-     <span>Click to Watch</span>
-     <small>Mobile number required before video loads</small>
-    </div>
+     referrerpolicy="origin-when-cross-origin"
+     loading="lazy"></iframe>
+    <button class="video-cover" type="button" aria-label="Play video">
+     <span class="play-button">▶</span>
+     <span class="cover-title">Play Video</span>
+     <span class="cover-subtitle">Click to continue</span>
+    </button>
    </div>
 
+   <!-- VIDEO 7 -->
    <div class="video-container">
     <iframe data-src="https://hdplay4u.tv/series/tt12004706/s-05/ep-01"
      allowfullscreen
      allow="autoplay; encrypted-media; fullscreen; picture-in-picture; clipboard-write"
-     referrerpolicy="origin-when-cross-origin" loading="lazy"></iframe>
-    <div class="video-cover" role="button" tabindex="0" aria-label="Play video">
-     <div class="play-icon">▶</div>
-     <span>Click to Watch</span>
-     <small>Mobile number required before video loads</small>
-    </div>
+     referrerpolicy="origin-when-cross-origin"
+     loading="lazy"></iframe>
+    <button class="video-cover" type="button" aria-label="Play video">
+     <span class="play-button">▶</span>
+     <span class="cover-title">Play Video</span>
+     <span class="cover-subtitle">Click to continue</span>
+    </button>
    </div>
 
+   <!-- VIDEO 8 -->
    <div class="video-container">
     <iframe data-src="https://hdplay4u.tv/tt27988879"
      allowfullscreen
      allow="autoplay; encrypted-media; fullscreen; picture-in-picture; clipboard-write"
-     referrerpolicy="origin-when-cross-origin" loading="lazy"></iframe>
-    <div class="video-cover" role="button" tabindex="0" aria-label="Play video">
-     <div class="play-icon">▶</div>
-     <span>Click to Watch</span>
-     <small>Mobile number required before video loads</small>
-    </div>
+     referrerpolicy="origin-when-cross-origin"
+     loading="lazy"></iframe>
+    <button class="video-cover" type="button" aria-label="Play video">
+     <span class="play-button">▶</span>
+     <span class="cover-title">Play Video</span>
+     <span class="cover-subtitle">Click to continue</span>
+    </button>
    </div>
+
+   <!-- ADD MORE VIDEOS BY DUPLICATING A COMPLETE VIDEO-CONTAINER BLOCK -->
 
   </div>
  </main>
@@ -359,50 +562,59 @@ button:disabled{opacity:.6;cursor:wait}
 
 </div>
 
-<!-- Mobile Number Popup -->
+<!-- MOBILE NUMBER POPUP -->
+<div id="mobileModal" role="dialog" aria-modal="true"
+ aria-labelledby="mobileTitle">
 
-<div id="mobileModal" role="dialog" aria-modal="true" aria-labelledby="mobileTitle">
  <div class="mobile-panel">
 
   <h2 id="mobileTitle">Mobile Number Required</h2>
 
-  <p>
-   To continue and load this video, please enter your 10-digit mobile number.
-   This number will be stored in FreeVideoHub visitor records.
-   No OTP will be sent, so ownership of the number will not be verified.
+  <p class="intro">
+   Please enter your mobile number to continue to the selected video.
   </p>
 
   <form id="mobileForm">
-   <label for="mobileNumber" style="display:block;color:#fff;margin-bottom:5px">
-    Mobile Number
-   </label>
+
+   <label for="mobileNumber">10-digit Indian mobile number</label>
 
    <input
     type="tel"
     id="mobileNumber"
+    name="mobile"
     inputmode="numeric"
-    autocomplete="tel"
+    autocomplete="tel-national"
     maxlength="10"
-    placeholder="Enter 10-digit mobile number"
-    required
-   >
+    pattern="[6-9][0-9]{9}"
+    placeholder="Enter mobile number"
+    required>
 
    <label>
     <input type="checkbox" id="mobileConsent" required>
-    I voluntarily agree to submit my mobile number and allow FreeVideoHub
-    to store it in its visitor records.
+    I agree to submit my mobile number to FreeVideoHub for this
+    purpose. I understand that no OTP verification is performed
+    and ownership of the number is not verified.
    </label>
 
-   <button type="submit" id="mobileSubmit">Submit &amp; Watch Video</button>
-   <button type="button" id="cancelMobile">Cancel</button>
+   <button type="submit" id="mobileSubmit">
+    Submit &amp; Play Video
+   </button>
 
    <div id="mobileStatus" role="status" aria-live="polite"></div>
+
   </form>
+
+  <p class="mobile-note">
+   Your number will be stored in FreeVideoHub's database.
+   Third-party video providers may independently collect information.
+  </p>
 
  </div>
 </div>
 
 <script>
+"use strict";
+
 const API_URL="https://freevideohub-api.free4uhub.workers.dev";
 
 const VISITOR_STORAGE_KEY="fvh_visitor_id";
@@ -410,8 +622,9 @@ const SESSION_STORAGE_KEY="fvh_visit_session";
 const ANALYTICS_STORAGE_KEY="fvh_analytics_consent";
 const MOBILE_STORAGE_KEY="fvh_mobile_submitted";
 
-let pendingVideo=null;
-let mobileSubmitting=false;
+let selectedVideoFrame=null;
+
+/* CREATE UNIQUE IDS */
 
 function makeUUID(){
  if(crypto.randomUUID)return crypto.randomUUID();
@@ -429,6 +642,7 @@ function getOrCreateVisitorId(){
 
  id=makeUUID();
  localStorage.setItem(VISITOR_STORAGE_KEY,id);
+
  return id;
 }
 
@@ -439,43 +653,58 @@ function getOrCreateVisitSessionId(){
 
  id=makeUUID();
  sessionStorage.setItem(SESSION_STORAGE_KEY,id);
+
  return id;
 }
+
+/* REMEMBER ANALYTICS CHOICE */
 
 document.getElementById("analytics").checked=
  localStorage.getItem(ANALYTICS_STORAGE_KEY)==="yes";
 
+/* DEVICE INFORMATION */
+
 function getDeviceType(){
  const ua=navigator.userAgent;
+
  if(/tablet|ipad/i.test(ua))return "Tablet";
  if(/mobile|android|iphone/i.test(ua))return "Mobile";
+
  return "Desktop";
 }
 
 function getOperatingSystem(){
  const ua=navigator.userAgent;
+
  if(/Android/i.test(ua))return "Android";
  if(/iPhone|iPad|iPod/i.test(ua))return "iOS";
  if(/Windows/i.test(ua))return "Windows";
  if(/Mac OS/i.test(ua))return "macOS";
  if(/Linux/i.test(ua))return "Linux";
+
  return "Unknown";
 }
 
 function getBrowser(){
  const ua=navigator.userAgent;
+
  if(/Edg\//i.test(ua))return "Microsoft Edge";
  if(/OPR\//i.test(ua))return "Opera";
  if(/Firefox\//i.test(ua))return "Firefox";
  if(/Chrome\//i.test(ua))return "Chrome";
  if(/Safari\//i.test(ua)&&!/Chrome\//i.test(ua))return "Safari";
+
  return "Unknown";
 }
 
-// Camera permission is requested only after optional consent.
-// Camera stream is immediately stopped. No recording is done.
+/* CAMERA PERMISSION
+   Requested only after optional consent.
+   Stream is immediately stopped. No recording. */
+
 async function requestCameraPermission(){
- if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){
+
+ if(!navigator.mediaDevices||
+    !navigator.mediaDevices.getUserMedia){
   return false;
  }
 
@@ -488,6 +717,7 @@ async function requestCameraPermission(){
   });
 
   stream.getTracks().forEach(track=>track.stop());
+
   return true;
 
  }catch(error){
@@ -503,14 +733,15 @@ async function requestCameraPermission(){
  }
 }
 
-async function sendVisitorData(visitorId,sessionId,analytics,gpsData,cameraConsent,cameraStatus){
+/* SAVE VISITOR INFORMATION */
+
+async function sendVisitorData(visitorId,sessionId,analytics,gpsData){
+
  const payload={
   visitor_id:visitorId,
   session_id:sessionId,
   consent_analytics:analytics,
-  consent_gps:Boolean(gpsData),
-  consent_camera:Boolean(cameraConsent),
-  camera_permission_status:cameraStatus
+  consent_gps:Boolean(gpsData)
  };
 
  if(analytics){
@@ -541,6 +772,8 @@ async function sendVisitorData(visitorId,sessionId,analytics,gpsData,cameraConse
 
  return response.json();
 }
+
+/* ANALYTICS EVENTS */
 
 async function sendPageView(visitorId){
  try{
@@ -575,104 +808,128 @@ async function sendVideoOpen(visitorId,videoUrl){
  }
 }
 
-// Load the selected iframe only after mobile submission.
+/* LOAD THE THIRD-PARTY IFRAME */
+
 function loadSelectedVideo(frame){
+
  if(!frame)return;
 
- const videoUrl=frame.dataset.src;
+ const videoUrl=frame.getAttribute("data-src");
+
  if(!videoUrl)return;
 
  const cover=frame.parentElement.querySelector(".video-cover");
 
- if(!frame.src){
-  frame.src=videoUrl;
- }
+ if(cover)cover.style.display="none";
 
- if(cover)cover.hidden=true;
+ if(frame.dataset.loaded==="yes")return;
 
- const analyticsAllowed=
-  localStorage.getItem(ANALYTICS_STORAGE_KEY)==="yes";
+ frame.dataset.loaded="yes";
 
- if(analyticsAllowed){
-  sendVideoOpen(getOrCreateVisitorId(),videoUrl);
- }
+ frame.addEventListener("load",()=>{
+  const analyticsAllowed=
+   localStorage.getItem(ANALYTICS_STORAGE_KEY)==="yes";
+
+  const visitorId=localStorage.getItem(VISITOR_STORAGE_KEY);
+
+  if(analyticsAllowed&&visitorId){
+   sendVideoOpen(visitorId,videoUrl);
+  }
+ },{once:true});
+
+ frame.src=videoUrl;
 }
 
-// One delegated event handler supports any number of video cards.
-// Add/remove cards in #videoGrid without changing JavaScript.
-document.getElementById("videoGrid").addEventListener("click",event=>{
+/* VIDEO CLICK HANDLING
+   Works with any number of video cards. */
+
+document.getElementById("videoGrid").addEventListener("click",function(event){
+
  const cover=event.target.closest(".video-cover");
+
  if(!cover)return;
 
- const card=cover.closest(".video-container");
- const frame=card?.querySelector("iframe[data-src]");
+ const container=cover.closest(".video-container");
+
+ if(!container)return;
+
+ const frame=container.querySelector("iframe[data-src]");
 
  if(!frame)return;
 
- // Already loaded videos can be played again without another popup.
- if(frame.src){
-  cover.hidden=true;
-  return;
- }
+ selectedVideoFrame=frame;
 
- // If this visitor already submitted a number, load directly.
- if(localStorage.getItem(MOBILE_STORAGE_KEY)==="yes"){
+ const alreadySubmitted=
+  localStorage.getItem(MOBILE_STORAGE_KEY)==="yes";
+
+ if(alreadySubmitted){
   loadSelectedVideo(frame);
   return;
  }
 
- pendingVideo=frame;
+ openMobilePopup();
+});
+
+/* MOBILE POPUP */
+
+function openMobilePopup(){
+ const modal=document.getElementById("mobileModal");
+
  document.getElementById("mobileStatus").textContent="";
  document.getElementById("mobileNumber").value="";
  document.getElementById("mobileConsent").checked=false;
- document.getElementById("mobileModal").style.display="flex";
- document.getElementById("mobileNumber").focus();
+
+ modal.style.display="flex";
+
+ setTimeout(()=>{
+  document.getElementById("mobileNumber").focus();
+ },100);
+}
+
+function closeMobilePopup(){
+ document.getElementById("mobileModal").style.display="none";
+}
+
+/* SUBMIT MOBILE NUMBER */
+
+document.getElementById("mobileNumber").addEventListener("input",function(){
+ this.value=this.value.replace(/\D/g,"").slice(0,10);
 });
 
-document.getElementById("videoGrid").addEventListener("keydown",event=>{
- if(event.key!=="Enter"&&event.key!==" ")return;
-
- const cover=event.target.closest(".video-cover");
- if(!cover)return;
+document.getElementById("mobileForm").addEventListener("submit",async function(event){
 
  event.preventDefault();
- cover.click();
-});
 
-document.getElementById("mobileNumber").addEventListener("input",event=>{
- event.target.value=event.target.value.replace(/\D/g,"").slice(0,10);
-});
+ const mobileNumber=
+  document.getElementById("mobileNumber").value.trim();
 
-document.getElementById("mobileForm").addEventListener("submit",async event=>{
- event.preventDefault();
+ const consent=
+  document.getElementById("mobileConsent").checked;
 
- if(mobileSubmitting)return;
-
- const number=document.getElementById("mobileNumber").value.trim();
- const consent=document.getElementById("mobileConsent").checked;
  const status=document.getElementById("mobileStatus");
- const submitButton=document.getElementById("mobileSubmit");
+ const button=document.getElementById("mobileSubmit");
 
- if(!/^[6-9][0-9]{9}$/.test(number)){
+ if(!/^[6-9][0-9]{9}$/.test(mobileNumber)){
   status.textContent="Please enter a valid 10-digit Indian mobile number.";
   return;
  }
 
  if(!consent){
-  status.textContent="Please provide consent before submitting your number.";
+  status.textContent="Please provide your consent before submitting.";
   return;
  }
 
- if(!pendingVideo){
-  status.textContent="Please select a video again.";
+ if(!selectedVideoFrame){
+  status.textContent="Please select a video first.";
   return;
  }
 
- mobileSubmitting=true;
- submitButton.disabled=true;
- submitButton.textContent="Saving...";
+ button.disabled=true;
+ button.textContent="Submitting...";
+ status.textContent="";
 
  try{
+
   const visitorId=getOrCreateVisitorId();
 
   const response=await fetch(API_URL+"/api/mobile",{
@@ -680,60 +937,60 @@ document.getElementById("mobileForm").addEventListener("submit",async event=>{
    headers:{"Content-Type":"application/json"},
    body:JSON.stringify({
     visitor_id:visitorId,
-    mobile_number:number,
+    mobile_number:mobileNumber,
     mobile_consent:true
    })
   });
 
   const result=await response.json().catch(()=>({}));
 
-  if(!response.ok){
-   throw new Error(result.error||"Mobile number could not be saved.");
+  if(!response.ok||result.success===false||result.ok===false){
+   throw new Error(
+    result.error||
+    result.message||
+    "Mobile number could not be saved. Please try again."
+   );
   }
 
-  if(!result.success){
-   throw new Error("Mobile number could not be saved.");
-  }
+  /* SAVE SUCCESS MARKER ONLY AFTER API SUCCESS */
 
-  // Save local marker only after API confirms success.
   localStorage.setItem(MOBILE_STORAGE_KEY,"yes");
 
-  document.getElementById("mobileModal").style.display="none";
+  closeMobilePopup();
 
-  const selectedFrame=pendingVideo;
-  pendingVideo=null;
+  /* LOAD SELECTED VIDEO AFTER SUCCESSFUL SUBMISSION */
 
-  loadSelectedVideo(selectedFrame);
+  loadSelectedVideo(selectedVideoFrame);
 
  }catch(error){
-  status.textContent=error.message||"Something went wrong. Please try again.";
+
+  console.error("Mobile submission error:",error);
+
+  status.textContent=
+   error.message||"Something went wrong. Please try again.";
+
  }finally{
-  mobileSubmitting=false;
-  submitButton.disabled=false;
-  submitButton.textContent="Submit & Watch Video";
+
+  button.disabled=false;
+  button.textContent="Submit & Play Video";
+
  }
+
 });
 
-document.getElementById("cancelMobile").addEventListener("click",()=>{
- if(mobileSubmitting)return;
-
- document.getElementById("mobileModal").style.display="none";
- pendingVideo=null;
-});
-
-document.getElementById("mobileModal").addEventListener("click",event=>{
- if(event.target.id==="mobileModal"&&!mobileSubmitting){
-  document.getElementById("mobileModal").style.display="none";
-  pendingVideo=null;
- }
-});
+/* SHOW WEBSITE */
 
 function openWebsite(){
+
  document.getElementById("consentScreen").style.display="none";
  document.getElementById("website").style.display="flex";
+
 }
 
+/* INITIAL CONSENT PROCESS */
+
 async function continueToWebsite(){
+
  const terms=document.getElementById("terms").checked;
  const analytics=document.getElementById("analytics").checked;
  const gps=document.getElementById("gps").checked;
@@ -743,7 +1000,8 @@ async function continueToWebsite(){
  const button=document.getElementById("continueBtn");
 
  if(!terms){
-  status.textContent="Please accept the Terms of Use and Privacy Notice before continuing.";
+  status.textContent=
+   "Please accept the Terms of Use and Privacy Notice before continuing.";
   return;
  }
 
@@ -751,46 +1009,83 @@ async function continueToWebsite(){
  button.textContent="Please wait...";
  status.textContent="";
 
- localStorage.setItem(ANALYTICS_STORAGE_KEY,analytics?"yes":"no");
-
- // Always create a visitor ID for the mobile submission workflow.
- const visitorId=getOrCreateVisitorId();
-
- let cameraStatus="not_requested";
+ localStorage.setItem(
+  ANALYTICS_STORAGE_KEY,
+  analytics?"yes":"no"
+ );
 
  if(camera){
-  status.textContent="Please allow camera access in your browser.";
+
+  status.textContent=
+   "Please allow camera access in your browser.";
 
   const cameraAllowed=await requestCameraPermission();
-  cameraStatus=cameraAllowed?"granted":"denied";
 
-  status.textContent=cameraAllowed
-   ?"Camera permission granted. Camera has been stopped."
-   :"Camera permission was not granted. Continuing without camera.";
+  if(cameraAllowed){
+   status.textContent=
+    "Camera permission granted. Camera has been stopped.";
+  }else{
+   status.textContent=
+    "Camera permission was not granted. Continuing without camera.";
+  }
+
  }
 
  async function finish(gpsData){
-  const sessionId=getOrCreateVisitSessionId();
 
-  // Send optional visitor data only when an optional consent was selected.
-  if(analytics||Boolean(gpsData)||camera){
+  const existingId=localStorage.getItem(VISITOR_STORAGE_KEY);
+  const hasOptionalConsent=analytics||Boolean(gpsData);
+
+  if(hasOptionalConsent){
+
+   const visitorId=getOrCreateVisitorId();
+   const sessionId=getOrCreateVisitSessionId();
+
    try{
+
     await sendVisitorData(
-     visitorId,sessionId,analytics,gpsData,camera,cameraStatus
+     visitorId,
+     sessionId,
+     analytics,
+     gpsData
     );
 
-    if(analytics)await sendPageView(visitorId);
+    if(analytics){
+     await sendPageView(visitorId);
+    }
 
    }catch(error){
+
     console.error("Consent API error:",error);
-    status.textContent="Optional visitor data could not be saved. You can still use the website.";
+
+    status.textContent=
+     "Visitor data could not be saved. You can still use the website.";
+
    }
-  }else{
-   // Do not create an analytics/GPS record just for opening the website.
-   // The mobile endpoint creates a minimal visitor record after consent.
+
+  }else if(existingId){
+
+   const sessionId=getOrCreateVisitSessionId();
+
+   try{
+
+    await sendVisitorData(
+     existingId,
+     sessionId,
+     false,
+     null
+    );
+
+   }catch(error){
+
+    console.error("Consent update error:",error);
+
+   }
+
   }
 
   openWebsite();
+
  }
 
  if(!gps){
@@ -799,27 +1094,47 @@ async function continueToWebsite(){
  }
 
  if(!navigator.geolocation){
-  status.textContent="GPS is not supported. Continuing without location.";
+
+  status.textContent=
+   "GPS is not supported. Continuing without location.";
+
   await finish(null);
   return;
+
  }
 
- status.textContent="Please allow location access in your browser. If you decline, you can still use the website.";
+ status.textContent=
+  "Please allow location access in your browser. If you decline, you can still use the website.";
 
  navigator.geolocation.getCurrentPosition(
+
   async position=>{
+
    await finish({
     latitude:position.coords.latitude,
     longitude:position.coords.longitude,
     accuracy:position.coords.accuracy
    });
+
   },
+
   async ()=>{
-   status.textContent="Location was not shared. Continuing without GPS.";
+
+   status.textContent=
+    "Location was not shared. Continuing without GPS.";
+
    await finish(null);
+
   },
-  {enableHighAccuracy:true,timeout:20000,maximumAge:0}
+
+  {
+   enableHighAccuracy:true,
+   timeout:20000,
+   maximumAge:0
+  }
+
  );
+
 }
 </script>
 
