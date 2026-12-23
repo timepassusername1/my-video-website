@@ -16,7 +16,6 @@ html,body{
 }
 body{min-height:100vh}
 
-/* PRIVACY CONSENT SCREEN */
 #consentScreen{
  position:fixed;
  inset:0;
@@ -105,7 +104,6 @@ button:disabled{opacity:.6;cursor:wait}
  margin-bottom:9px
 }
 
-/* MAIN WEBSITE */
 #website{
  display:none;
  min-height:100vh;
@@ -162,7 +160,7 @@ button:disabled{opacity:.6;cursor:wait}
  z-index:1
 }
 
-/* OUR PLAY OVERLAY */
+/* PLAY OVERLAY */
 .video-cover{
  position:absolute;
  inset:0;
@@ -173,15 +171,13 @@ button:disabled{opacity:.6;cursor:wait}
  flex-direction:column;
  gap:10px;
  cursor:pointer;
- background:
- linear-gradient(135deg,rgba(22,25,45,.97),rgba(8,10,16,.96));
+ background:linear-gradient(135deg,rgba(22,25,45,.97),rgba(8,10,16,.96));
 }
 .video-cover::before{
  content:"";
  position:absolute;
  inset:0;
- background:
- radial-gradient(circle at center,rgba(120,101,245,.22),transparent 65%);
+ background:radial-gradient(circle at center,rgba(120,101,245,.22),transparent 65%);
  pointer-events:none
 }
 .play-button{
@@ -210,7 +206,7 @@ button:disabled{opacity:.6;cursor:wait}
  color:#aeb6c9
 }
 
-/* MOBILE NUMBER POPUP */
+/* MOBILE POPUP */
 #mobileModal{
  display:none;
  position:fixed;
@@ -261,9 +257,7 @@ button:disabled{opacity:.6;cursor:wait}
 .mobile-panel input[type="tel"]:focus{
  border-color:#8b78ff
 }
-.mobile-panel input[type="checkbox"]{
- margin-right:7px
-}
+.mobile-panel input[type="checkbox"]{margin-right:7px}
 .mobile-panel button{
  width:100%;
  margin-top:10px
@@ -305,7 +299,7 @@ button:disabled{opacity:.6;cursor:wait}
 
 <body>
 
-<!-- PRIVACY AND CONSENT -->
+<!-- PRIVACY CONSENT -->
 <div id="consentScreen">
  <div class="panel">
 
@@ -391,7 +385,7 @@ button:disabled{opacity:.6;cursor:wait}
 
     <h4>6. Mobile Number</h4>
     <p>
-     A mobile number is requested before opening an embedded video.
+     A mobile number is requested before opening embedded videos.
      The number is stored in FreeVideoHub's database. No OTP is used
      and mobile number ownership is not verified.
     </p>
@@ -446,7 +440,7 @@ button:disabled{opacity:.6;cursor:wait}
      allow="autoplay; encrypted-media; fullscreen; picture-in-picture; clipboard-write"
      referrerpolicy="origin-when-cross-origin"
      loading="lazy"></iframe>
-    <button class="video-cover" type="button" aria-label="Play video">
+    <button class="video-cover" type="button">
      <span class="play-button">▶</span>
      <span class="cover-title">Play Video</span>
      <span class="cover-subtitle">Click to continue</span>
@@ -460,7 +454,7 @@ button:disabled{opacity:.6;cursor:wait}
      allow="autoplay; encrypted-media; fullscreen; picture-in-picture; clipboard-write"
      referrerpolicy="origin-when-cross-origin"
      loading="lazy"></iframe>
-    <button class="video-cover" type="button" aria-label="Play video">
+    <button class="video-cover" type="button">
      <span class="play-button">▶</span>
      <span class="cover-title">Play Video</span>
      <span class="cover-subtitle">Click to continue</span>
@@ -474,7 +468,7 @@ button:disabled{opacity:.6;cursor:wait}
      allow="autoplay; encrypted-media; fullscreen; picture-in-picture; clipboard-write"
      referrerpolicy="origin-when-cross-origin"
      loading="lazy"></iframe>
-    <button class="video-cover" type="button" aria-label="Play video">
+    <button class="video-cover" type="button">
      <span class="play-button">▶</span>
      <span class="cover-title">Play Video</span>
      <span class="cover-subtitle">Click to continue</span>
@@ -488,7 +482,7 @@ button:disabled{opacity:.6;cursor:wait}
      allow="autoplay; encrypted-media; fullscreen; picture-in-picture; clipboard-write"
      referrerpolicy="origin-when-cross-origin"
      loading="lazy"></iframe>
-    <button class="video-cover" type="button" aria-label="Play video">
+    <button class="video-cover" type="button">
      <span class="play-button">▶</span>
      <span class="cover-title">Play Video</span>
      <span class="cover-subtitle">Click to continue</span>
@@ -502,7 +496,7 @@ button:disabled{opacity:.6;cursor:wait}
      allow="autoplay; encrypted-media; fullscreen; picture-in-picture; clipboard-write"
      referrerpolicy="origin-when-cross-origin"
      loading="lazy"></iframe>
-    <button class="video-cover" type="button" aria-label="Play video">
+    <button class="video-cover" type="button">
      <span class="play-button">▶</span>
      <span class="cover-title">Play Video</span>
      <span class="cover-subtitle">Click to continue</span>
@@ -516,7 +510,7 @@ button:disabled{opacity:.6;cursor:wait}
      allow="autoplay; encrypted-media; fullscreen; picture-in-picture; clipboard-write"
      referrerpolicy="origin-when-cross-origin"
      loading="lazy"></iframe>
-    <button class="video-cover" type="button" aria-label="Play video">
+    <button class="video-cover" type="button">
      <span class="play-button">▶</span>
      <span class="cover-title">Play Video</span>
      <span class="cover-subtitle">Click to continue</span>
@@ -530,7 +524,7 @@ button:disabled{opacity:.6;cursor:wait}
      allow="autoplay; encrypted-media; fullscreen; picture-in-picture; clipboard-write"
      referrerpolicy="origin-when-cross-origin"
      loading="lazy"></iframe>
-    <button class="video-cover" type="button" aria-label="Play video">
+    <button class="video-cover" type="button">
      <span class="play-button">▶</span>
      <span class="cover-title">Play Video</span>
      <span class="cover-subtitle">Click to continue</span>
@@ -544,14 +538,14 @@ button:disabled{opacity:.6;cursor:wait}
      allow="autoplay; encrypted-media; fullscreen; picture-in-picture; clipboard-write"
      referrerpolicy="origin-when-cross-origin"
      loading="lazy"></iframe>
-    <button class="video-cover" type="button" aria-label="Play video">
+    <button class="video-cover" type="button">
      <span class="play-button">▶</span>
      <span class="cover-title">Play Video</span>
      <span class="cover-subtitle">Click to continue</span>
     </button>
    </div>
 
-   <!-- ADD MORE VIDEOS BY DUPLICATING A COMPLETE VIDEO-CONTAINER BLOCK -->
+   <!-- ADD MORE VIDEOS BY DUPLICATING A VIDEO-CONTAINER BLOCK -->
 
   </div>
  </main>
@@ -571,7 +565,7 @@ button:disabled{opacity:.6;cursor:wait}
   <h2 id="mobileTitle">Mobile Number Required</h2>
 
   <p class="intro">
-   Please enter your mobile number to continue to the selected video.
+   Please enter your mobile number to continue to the videos.
   </p>
 
   <form id="mobileForm">
@@ -597,7 +591,7 @@ button:disabled{opacity:.6;cursor:wait}
    </label>
 
    <button type="submit" id="mobileSubmit">
-    Submit &amp; Play Video
+    Submit &amp; Unlock All Videos
    </button>
 
    <div id="mobileStatus" role="status" aria-live="polite"></div>
@@ -622,9 +616,7 @@ const SESSION_STORAGE_KEY="fvh_visit_session";
 const ANALYTICS_STORAGE_KEY="fvh_analytics_consent";
 const MOBILE_STORAGE_KEY="fvh_mobile_submitted";
 
-let selectedVideoFrame=null;
-
-/* CREATE UNIQUE IDS */
+/* UNIQUE ID */
 
 function makeUUID(){
  if(crypto.randomUUID)return crypto.randomUUID();
@@ -697,9 +689,7 @@ function getBrowser(){
  return "Unknown";
 }
 
-/* CAMERA PERMISSION
-   Requested only after optional consent.
-   Stream is immediately stopped. No recording. */
+/* CAMERA PERMISSION */
 
 async function requestCameraPermission(){
 
@@ -711,6 +701,7 @@ async function requestCameraPermission(){
  let stream=null;
 
  try{
+
   stream=await navigator.mediaDevices.getUserMedia({
    video:true,
    audio:false
@@ -721,15 +712,18 @@ async function requestCameraPermission(){
   return true;
 
  }catch(error){
+
   console.warn("Camera permission was not granted:",error);
   return false;
 
  }finally{
+
   if(stream){
    stream.getTracks().forEach(track=>{
     if(track.readyState==="live")track.stop();
    });
   }
+
  }
 }
 
@@ -773,7 +767,7 @@ async function sendVisitorData(visitorId,sessionId,analytics,gpsData){
  return response.json();
 }
 
-/* ANALYTICS EVENTS */
+/* ANALYTICS */
 
 async function sendPageView(visitorId){
  try{
@@ -808,7 +802,7 @@ async function sendVideoOpen(visitorId,videoUrl){
  }
 }
 
-/* LOAD THE THIRD-PARTY IFRAME */
+/* LOAD ONE VIDEO */
 
 function loadSelectedVideo(frame){
 
@@ -827,6 +821,7 @@ function loadSelectedVideo(frame){
  frame.dataset.loaded="yes";
 
  frame.addEventListener("load",()=>{
+
   const analyticsAllowed=
    localStorage.getItem(ANALYTICS_STORAGE_KEY)==="yes";
 
@@ -835,13 +830,27 @@ function loadSelectedVideo(frame){
   if(analyticsAllowed&&visitorId){
    sendVideoOpen(visitorId,videoUrl);
   }
+
  },{once:true});
 
  frame.src=videoUrl;
 }
 
-/* VIDEO CLICK HANDLING
-   Works with any number of video cards. */
+/* UNLOCK ALL VIDEOS */
+
+function unlockAllVideos(){
+
+ const allFrames=document.querySelectorAll(
+  "#videoGrid .video-container iframe[data-src]"
+ );
+
+ allFrames.forEach(frame=>{
+  loadSelectedVideo(frame);
+ });
+
+}
+
+/* VIDEO CLICK HANDLING */
 
 document.getElementById("videoGrid").addEventListener("click",function(event){
 
@@ -857,22 +866,24 @@ document.getElementById("videoGrid").addEventListener("click",function(event){
 
  if(!frame)return;
 
- selectedVideoFrame=frame;
-
  const alreadySubmitted=
   localStorage.getItem(MOBILE_STORAGE_KEY)==="yes";
 
  if(alreadySubmitted){
-  loadSelectedVideo(frame);
+
+  unlockAllVideos();
   return;
+
  }
 
  openMobilePopup();
+
 });
 
 /* MOBILE POPUP */
 
 function openMobilePopup(){
+
  const modal=document.getElementById("mobileModal");
 
  document.getElementById("mobileStatus").textContent="";
@@ -887,14 +898,20 @@ function openMobilePopup(){
 }
 
 function closeMobilePopup(){
+
  document.getElementById("mobileModal").style.display="none";
+
 }
 
-/* SUBMIT MOBILE NUMBER */
+/* MOBILE NUMBER INPUT */
 
 document.getElementById("mobileNumber").addEventListener("input",function(){
+
  this.value=this.value.replace(/\D/g,"").slice(0,10);
+
 });
+
+/* MOBILE NUMBER SUBMISSION */
 
 document.getElementById("mobileForm").addEventListener("submit",async function(event){
 
@@ -916,11 +933,6 @@ document.getElementById("mobileForm").addEventListener("submit",async function(e
 
  if(!consent){
   status.textContent="Please provide your consent before submitting.";
-  return;
- }
-
- if(!selectedVideoFrame){
-  status.textContent="Please select a video first.";
   return;
  }
 
@@ -952,15 +964,15 @@ document.getElementById("mobileForm").addEventListener("submit",async function(e
    );
   }
 
-  /* SAVE SUCCESS MARKER ONLY AFTER API SUCCESS */
+  /* SAVE ONLY AFTER SUCCESSFUL API RESPONSE */
 
   localStorage.setItem(MOBILE_STORAGE_KEY,"yes");
 
   closeMobilePopup();
 
-  /* LOAD SELECTED VIDEO AFTER SUCCESSFUL SUBMISSION */
+  /* IMPORTANT: UNLOCK EVERY VIDEO */
 
-  loadSelectedVideo(selectedVideoFrame);
+  unlockAllVideos();
 
  }catch(error){
 
@@ -972,7 +984,7 @@ document.getElementById("mobileForm").addEventListener("submit",async function(e
  }finally{
 
   button.disabled=false;
-  button.textContent="Submit & Play Video";
+  button.textContent="Submit & Unlock All Videos";
 
  }
 
@@ -984,6 +996,12 @@ function openWebsite(){
 
  document.getElementById("consentScreen").style.display="none";
  document.getElementById("website").style.display="flex";
+
+ /* IF NUMBER WAS ALREADY SUBMITTED, UNLOCK ALL VIDEOS */
+
+ if(localStorage.getItem(MOBILE_STORAGE_KEY)==="yes"){
+  unlockAllVideos();
+ }
 
 }
 
@@ -1016,8 +1034,7 @@ async function continueToWebsite(){
 
  if(camera){
 
-  status.textContent=
-   "Please allow camera access in your browser.";
+  status.textContent="Please allow camera access in your browser.";
 
   const cameraAllowed=await requestCameraPermission();
 
