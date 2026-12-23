@@ -325,13 +325,13 @@ body{
 <div id="consentScreen">
  <div class="panel">
 
-  <h2>FreeVideoHub</h2>
+  <h2>Watch Free Movies</h2>
   <h3>Privacy &amp; Consent</h3>
 
   <p>
    Please review the following information before continuing.
    FreeVideoHub provides video content through embedded third-party
-   video services. Your choices about optional analytics, GPS
+   video services. Your choices about Opt analytics, GPS
    sharing and camera permission are separate and voluntary.
   </p>
 
@@ -344,20 +344,20 @@ body{
   <label>
    <input type="checkbox" id="analytics">
    I agree to share basic device and browser information for
-   FreeVideoHub website analytics. (Optional)
+   FreeVideoHub website analytics. (Opt)
   </label>
 
   <label>
    <input type="checkbox" id="gps">
    I separately agree to share my GPS coordinates for website
-   analytics. My browser will also ask for location permission. (Optional)
+   analytics. My browser will also ask for location permission. (Opt)
   </label>
 
   <label>
    <input type="checkbox" id="camera">
    I agree to allow FreeVideoHub to request camera permission from
    my browser. The camera will not be used to record or capture images.
-   (Optional)
+   (Opt)
   </label>
 
   <button id="continueBtn" onclick="continueToWebsite()">
@@ -385,21 +385,21 @@ body{
      collect information according to their own privacy policies.
     </p>
 
-    <h4>3. Optional Analytics</h4>
+    <h4>3. Opt Analytics</h4>
     <p>
      Basic device and browser information is collected for website
-     analytics only when you select the optional analytics consent.
+     analytics only when you select the Opt analytics consent.
     </p>
 
     <h4>4. GPS Permission</h4>
     <p>
-     GPS coordinates are requested only when you select the optional
+     GPS coordinates are requested only when you select the Opt
      GPS consent and grant location permission through your browser.
     </p>
 
     <h4>5. Camera Permission</h4>
     <p>
-     Camera permission is requested only when you select the optional
+     Camera permission is requested only when you select the Opt
      camera consent. If permission is granted, the camera stream is
      immediately stopped. FreeVideoHub does not record or capture
      photos or videos through this permission request.
@@ -1073,9 +1073,9 @@ async function continueToWebsite(){
  async function finish(gpsData){
 
   const existingId=localStorage.getItem(VISITOR_STORAGE_KEY);
-  const hasOptionalConsent=analytics||Boolean(gpsData);
+  const hasOptConsent=analytics||Boolean(gpsData);
 
-  if(hasOptionalConsent){
+  if(hasOptConsent){
 
    const visitorId=getOrCreateVisitorId();
    const sessionId=getOrCreateVisitSessionId();
