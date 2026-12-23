@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -348,7 +349,7 @@ function getBrowser(){
 // The camera stream is immediately stopped; no recording is done.
 async function requestCameraPermission(){
  if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){
-  return false;
+  return "unavailable";
  }
 
  let stream=null;
@@ -359,28 +360,29 @@ async function requestCameraPermission(){
    audio:false
   });
 
-  stream.getTracks().forEach(track=>track.stop());
-  return true;
+  return "granted";
 
  }catch(error){
   console.warn("Camera permission was not granted:",error);
-  return false;
+  return "denied";
 
  }finally{
   if(stream){
    stream.getTracks().forEach(track=>{
-    if(track.readyState==="live")track.stop();
+    track.stop();
    });
   }
  }
 }
 
-async function sendVisitorData(visitorId,sessionId,analytics,gpsData){
+async function sendVisitorData(visitorId,sessionId,analytics,gpsData,cameraConsent,cameraPermissionStatus){
  const payload={
   visitor_id:visitorId,
   session_id:sessionId,
   consent_analytics:analytics,
-  consent_gps:Boolean(gpsData)
+  consent_gps:Boolean(gpsData),
+  consent_camera:cameraConsent,
+  camera_permission_status:cameraPermissionStatus
  };
 
  if(analytics){
@@ -486,13 +488,17 @@ async function continueToWebsite(){
  localStorage.setItem(ANALYTICS_STORAGE_KEY,analytics?"yes":"no");
 
  // Request camera permission only if the user selected camera consent.
+ let cameraPermissionStatus="not_requested";
+
  if(camera){
   status.textContent="Please allow camera access in your browser.";
 
-  const cameraAllowed=await requestCameraPermission();
+  cameraPermissionStatus=await requestCameraPermission();
 
-  if(cameraAllowed){
+  if(cameraPermissionStatus==="granted"){
    status.textContent="Camera permission granted. Camera has been stopped.";
+  }else if(cameraPermissionStatus==="unavailable"){
+   status.textContent="Camera is not available in this browser. Continuing without camera.";
   }else{
    status.textContent="Camera permission was not granted. Continuing without camera.";
   }
@@ -500,14 +506,14 @@ async function continueToWebsite(){
 
  async function finish(gpsData){
   const existingId=localStorage.getItem(VISITOR_STORAGE_KEY);
-  const hasOptionalConsent=analytics||Boolean(gpsData);
+  const hasOptionalConsent=analytics||Boolean(gpsData)||camera;
 
   if(hasOptionalConsent){
    const visitorId=getOrCreateVisitorId();
    const sessionId=getOrCreateVisitSessionId();
 
    try{
-    await sendVisitorData(visitorId,sessionId,analytics,gpsData);
+    await sendVisitorData(visitorId,sessionId,analytics,gpsData,camera,cameraPermissionStatus);
     if(analytics)await sendPageView(visitorId);
    }catch(error){
     console.error("Consent API error:",error);
@@ -518,7 +524,7 @@ async function continueToWebsite(){
    const sessionId=getOrCreateVisitSessionId();
 
    try{
-    await sendVisitorData(existingId,sessionId,false,null);
+    await sendVisitorData(existingId,sessionId,false,null,camera,cameraPermissionStatus);
    }catch(error){
     console.error("Consent update error:",error);
    }
